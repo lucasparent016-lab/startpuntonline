@@ -17,6 +17,7 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-
 .mono{font-family:'JetBrains Mono',monospace;}
 a{color:inherit;text-decoration:none;}
 .wrap{max-width:1140px;margin:0 auto;padding:0 28px;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 
 /* Signature element: browser bar */
 .browserbar{display:flex;align-items:center;gap:8px;background:#1a212e;border-radius:8px 8px 0 0;padding:11px 14px;}
@@ -81,7 +82,7 @@ section{padding:84px 0;}
 .dienst-card p{color:var(--text-muted);font-size:14.5px;}
 .dienst-detail{background:#fff;border:1px solid #e6e1d3;border-radius:10px;padding:32px;margin-bottom:20px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;}
 .dienst-detail .icon{width:44px;height:44px;border-radius:8px;background:var(--bg-dark);color:var(--amber);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:15px;flex-shrink:0;}
-.dienst-detail h3{font-size:21px;margin-bottom:8px;}
+.dienst-detail h2{font-size:21px;margin-bottom:8px;}
 .dienst-detail p{color:var(--text-muted);font-size:15px;margin-bottom:10px;}
 .dienst-detail ul{margin-top:10px;padding-left:18px;color:var(--text-muted);font-size:14.5px;}
 .dienst-detail li{margin-bottom:5px;}
@@ -113,7 +114,7 @@ section{padding:84px 0;}
 .prijzen-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
 .prijs-card{border:1px solid #e6e1d3;border-radius:12px;padding:36px 30px;}
 .prijs-card.highlight{border:2px solid var(--amber);position:relative;}
-.prijs-card h3{font-size:18px;margin-bottom:6px;}
+.prijs-card h2{font-size:18px;margin-bottom:6px;}
 .prijs-card .prijs{font-family:'Space Grotesk';font-size:38px;margin:14px 0 6px;}
 .prijs-card .prijs span{font-size:14px;font-family:'Inter';color:var(--text-muted);font-weight:400;}
 .prijs-card .prijs .vanaf{font-size:20px;color:inherit;font-weight:inherit;}
