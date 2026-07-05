@@ -66,10 +66,36 @@
   .btn:hover{filter:brightness(1.08);}
   .btn-outline{background:transparent;border:1.5px solid var(--ink);color:var(--ink);}
 
-  .hero{padding:80px 0 90px;text-align:center;}
+  .hero{padding:80px 0 90px;text-align:center;position:relative;overflow:hidden;}
+  .hero .wrap{position:relative;z-index:1;}
   .hero .eyebrow{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:18px;}
   .hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.1;max-width:16ch;margin:0 auto 22px;}
   .hero p{color:var(--muted);max-width:44ch;margin:0 auto 32px;font-size:16.5px;}
+
+  /* Zachte vervormende blobs op de achtergrond */
+  .hero-blob{position:absolute;z-index:0;pointer-events:none;filter:blur(50px);opacity:.55;}
+  .hero-blob.b1{
+    width:460px;height:460px;top:-120px;left:-80px;background:var(--clay);
+    border-radius:42% 58% 65% 35% / 45% 40% 60% 55%;
+    animation:blob-morph1 14s ease-in-out infinite, blob-float1 16s ease-in-out infinite;
+  }
+  .hero-blob.b2{
+    width:420px;height:420px;bottom:-140px;right:-90px;background:var(--sage);
+    border-radius:55% 45% 40% 60% / 40% 55% 45% 60%;
+    animation:blob-morph2 17s ease-in-out infinite, blob-float2 19s ease-in-out infinite;
+  }
+  @keyframes blob-morph1{
+    0%,100%{border-radius:42% 58% 65% 35% / 45% 40% 60% 55%;}
+    33%{border-radius:65% 35% 25% 75% / 55% 65% 35% 45%;}
+    66%{border-radius:30% 70% 60% 40% / 70% 30% 70% 30%;}
+  }
+  @keyframes blob-morph2{
+    0%,100%{border-radius:55% 45% 40% 60% / 40% 55% 45% 60%;}
+    33%{border-radius:25% 75% 65% 35% / 65% 35% 65% 35%;}
+    66%{border-radius:70% 30% 40% 60% / 30% 70% 35% 65%;}
+  }
+  @keyframes blob-float1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(70px,-55px) scale(1.15);}}
+  @keyframes blob-float2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-60px,50px) scale(1.12);}}
   .swatches{display:flex;justify-content:center;gap:10px;margin-top:56px;}
   .swatch{width:64px;height:64px;border-radius:50%;}
 
@@ -160,6 +186,7 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;}
     [data-reveal]{opacity:1 !important;transform:none !important;}
+    .hero-blob{animation:none !important;}
   }
 </style>
 </head>
@@ -188,6 +215,8 @@
 <div class="header-spacer"></div>
 
 <section class="hero">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
   <div class="wrap">
     <div class="eyebrow">Kapsalon &amp; beauty · Leiden</div>
     <h1>Waar een knipbeurt een moment van rust wordt.</h1>
