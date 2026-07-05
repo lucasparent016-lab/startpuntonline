@@ -3,6 +3,40 @@
 
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* 0. Mobiel hamburgermenu: openen/sluiten, Escape, klik op link, resize naar desktop */
+  var navToggle = document.querySelector(".nav-toggle");
+  var siteNav = document.getElementById("site-nav");
+  if (navToggle && siteNav) {
+    function closeNav() {
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Menu openen");
+      siteNav.classList.remove("nav-open");
+    }
+    function openNav() {
+      navToggle.setAttribute("aria-expanded", "true");
+      navToggle.setAttribute("aria-label", "Menu sluiten");
+      siteNav.classList.add("nav-open");
+    }
+    navToggle.addEventListener("click", function () {
+      var isOpen = navToggle.getAttribute("aria-expanded") === "true";
+      if (isOpen) { closeNav(); } else { openNav(); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+        closeNav();
+        navToggle.focus();
+      }
+    });
+    siteNav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", closeNav);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860 && navToggle.getAttribute("aria-expanded") === "true") {
+        closeNav();
+      }
+    });
+  }
+
   /* 1. Scroll-reveal: secties/kaarten bouwen zich op tijdens scrollen */
   var revealEls = document.querySelectorAll("[data-reveal]");
   if (revealEls.length) {

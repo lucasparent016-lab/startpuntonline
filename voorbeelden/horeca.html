@@ -58,7 +58,13 @@
   header .wrap{display:flex;align-items:center;justify-content:space-between;}
   .logo{font-family:'Playfair Display',serif;font-size:21px;}
   .logo em{color:var(--gold);font-style:normal;}
-  nav{display:flex;gap:30px;font-size:14px;color:var(--muted);}
+  nav{display:flex;align-items:center;gap:30px;font-size:14px;color:var(--muted);}
+  .btn.nav-cta{display:none;}
+  .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;background:none;border:none;padding:8px;cursor:pointer;}
+  .nav-toggle-bar{display:block;width:100%;height:2px;background:var(--paper);border-radius:2px;transition:transform .2s ease,opacity .2s ease;}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
   .btn{display:inline-block;background:var(--gold);color:var(--bg);font-weight:600;font-size:13.5px;padding:12px 24px;border-radius:2px;transition:filter .15s;}
   .btn:hover{filter:brightness(1.1);}
   .btn-outline{background:transparent;border:1px solid var(--muted);color:var(--paper);}
@@ -115,7 +121,35 @@
   footer{padding:22px 0;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:#7a6f5f;}
 
   @media (max-width:820px){
-    nav{display:none;}
+    .header-cta{display:none;}
+    .nav-toggle{display:flex;}
+    nav{
+      flex-direction:column;
+      align-items:stretch;
+      gap:0;
+      position:absolute;
+      top:100%;
+      left:0;
+      right:0;
+      background:rgba(33,23,20,.97);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      padding:6px 28px 24px;
+      border-top:1px solid var(--line);
+      box-shadow:0 24px 40px -20px rgba(0,0,0,.5);
+      opacity:0;
+      transform:translateY(-8px);
+      visibility:hidden;
+      transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;
+    }
+    nav.nav-open{
+      opacity:1;
+      transform:translateY(0);
+      visibility:visible;
+      transition:opacity .18s ease,transform .18s ease,visibility 0s linear 0s;
+    }
+    nav a{padding:14px 0;font-size:16px;border-bottom:1px solid var(--line);color:var(--paper);}
+    .btn.nav-cta{display:block;margin-top:16px;text-align:center;}
     .sfeer-grid{grid-template-columns:1fr;}
     .menu-item{flex-direction:column;}
   }
@@ -143,12 +177,18 @@
 <header>
   <div class="wrap">
     <div class="logo">De <em>Walnoot</em></div>
-    <nav>
+    <nav id="site-nav">
       <a href="#menu">Menu</a>
       <a href="#sfeer">Sfeer</a>
       <a href="#contact">Reserveren</a>
+      <a href="#contact" class="btn nav-cta">Reserveer een tafel</a>
     </nav>
-    <a href="#contact" class="btn">Reserveer een tafel</a>
+    <a href="#contact" class="btn header-cta">Reserveer een tafel</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu openen">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
   </div>
 </header>
 
@@ -214,6 +254,34 @@
 (function(){
   "use strict";
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var navToggle = document.querySelector(".nav-toggle");
+  var siteNav = document.getElementById("site-nav");
+  if(navToggle && siteNav){
+    var closeNav = function(){
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Menu openen");
+      siteNav.classList.remove("nav-open");
+    };
+    var openNav = function(){
+      navToggle.setAttribute("aria-expanded", "true");
+      navToggle.setAttribute("aria-label", "Menu sluiten");
+      siteNav.classList.add("nav-open");
+    };
+    navToggle.addEventListener("click", function(){
+      if(navToggle.getAttribute("aria-expanded") === "true"){ closeNav(); } else { openNav(); }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true"){
+        closeNav();
+        navToggle.focus();
+      }
+    });
+    siteNav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeNav); });
+    window.addEventListener("resize", function(){
+      if(window.innerWidth > 820 && navToggle.getAttribute("aria-expanded") === "true"){ closeNav(); }
+    });
+  }
 
   var revealEls = document.querySelectorAll("[data-reveal]");
   if(prefersReduced){
