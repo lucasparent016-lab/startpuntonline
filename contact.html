@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Startpuntonline</title>
+<meta name="description" content="Vraag een gratis preview aan voor uw website. Bel, mail of vul het formulier in — reactie binnen 48 uur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="scroll-sentinel"></div>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo">Startpunt<span>online</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="diensten.html">Diensten</a>
+      <a href="portfolio.html">Voorbeelden</a>
+      <a href="prijzen.html">Prijzen</a>
+      <a href="over.html">Over</a>
+    </nav>
+    <a href="contact.html" class="btn">Gratis preview aanvragen</a>
+  </div>
+</header>
+
+<section class="contact" style="padding:158px 0 90px;">
+  <div class="wrap contact-inner">
+    <div data-reveal>
+      <div class="eyebrow">Contact</div>
+      <h1>Benieuwd hoe uw website eruit zou zien?</h1>
+      <p>Laat uw gegevens achter en we bellen u binnen 48 uur om samen te kijken wat er mogelijk is — vrijblijvend.</p>
+      <div class="contact-info">
+        <a href="tel:0612345678">📞 06 12 34 56 78</a>
+        <a href="mailto:info@startpuntonline.nl">✉ info@startpuntonline.nl</a>
+      </div>
+    </div>
+    <form data-reveal style="--reveal-delay:.1s" onsubmit="event.preventDefault(); this.reset(); alert('Bedankt! We nemen binnen 48 uur contact op.');">
+      <input type="text" placeholder="Naam" required>
+      <input type="text" placeholder="Bedrijfsnaam" required>
+      <input type="tel" placeholder="Telefoonnummer" required>
+      <select required>
+        <option value="" disabled selected>Branche</option>
+        <option>Klussenbedrijf / bouw</option>
+        <option>Kapper / beauty</option>
+        <option>Horeca</option>
+        <option>Anders</option>
+      </select>
+      <textarea placeholder="Vertel kort over uw bedrijf"></textarea>
+      <button type="submit" class="btn">Gratis preview aanvragen</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Startpuntonline</span>
+    <span>Websites voor lokale ondernemers</span>
+  </div>
+</footer>
+
+<script src="animations.js"></script>
+</body>
+</html>

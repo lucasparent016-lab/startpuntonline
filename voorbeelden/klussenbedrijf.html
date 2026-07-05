@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Van Dijk Klussenbedrijf — Vakwerk uit uw buurt</title>
+<meta name="description" content="Klussenbedrijf in de regio Leiden voor kleine klussen, badkamer- en keukenrenovatie, verbouwing en schilderwerk. Vaste prijs, gratis offerte binnen 48 uur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "Van Dijk Klussen",
+  "description": "Klussenbedrijf in de regio Leiden voor kleine klussen, badkamer- en keukenrenovatie, verbouwing, schilderwerk en tuinonderhoud.",
+  "telephone": "+31623456789",
+  "email": "info@vandijkklussen.nl",
+  "areaServed": "Leiden e.o.",
+  "priceRange": "€€"
+}
+</script>
+<style>
+  :root{
+    --bg-dark:#1B2420;
+    --bg-paper:#F1ECDE;
+    --rust:#C1440E;
+    --brass:#A9812F;
+    --line:#3A4A3F;
+    --text-dark:#1B2420;
+    --text-light:#F1ECDE;
+    --text-muted:#6b7268;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-paper);
+    color:var(--text-dark);
+    font-family:'Work Sans',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Zilla Slab',serif;font-weight:700;letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* Tape-measure divider — signature element */
+  .tape{
+    height:34px;
+    background:repeating-linear-gradient(
+      90deg,
+      var(--rust) 0 2px,
+      transparent 2px 28px
+    );
+    background-color:transparent;
+    position:relative;
+    overflow:hidden;
+  }
+  .tape::before{
+    content:"";
+    position:absolute;inset:0;
+    background:var(--bg-dark);
+    z-index:-1;
+  }
+  .tape span{
+    position:absolute;
+    top:6px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:var(--text-light);
+    opacity:.55;
+  }
+
+  /* Header */
+  header{
+    background:transparent;
+    color:var(--text-light);
+    padding:20px 0;
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:50;
+    border-bottom:1px solid transparent;
+    transition:background .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  header.scrolled{
+    background:rgba(27,36,32,.92);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom-color:var(--line);
+    box-shadow:0 12px 30px -14px rgba(0,0,0,.5);
+  }
+  .header-spacer{height:76px;background:var(--bg-dark);}
+  .scroll-sentinel{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-size:20px;font-weight:700;letter-spacing:0.01em;}
+  .logo span{color:var(--rust);}
+  nav{display:flex;gap:32px;font-size:14px;}
+  nav a{opacity:.85;transition:opacity .15s;}
+  nav a:hover{opacity:1;}
+  .btn{
+    display:inline-block;
+    background:var(--rust);
+    color:var(--text-light);
+    font-family:'Work Sans',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:12px 22px;
+    border-radius:2px;
+    transition:transform .15s, background .15s;
+  }
+  .btn:hover{background:#a63a0c;transform:translateY(-1px);}
+  .btn-ghost{
+    background:transparent;
+    border:1.5px solid var(--text-light);
+  }
+  .btn-ghost:hover{background:var(--text-light);color:var(--bg-dark);}
+
+  /* Hero */
+  .hero{
+    background:var(--bg-dark);
+    color:var(--text-light);
+    padding:88px 0 96px;
+  }
+  .hero .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(38px,5.2vw,64px);
+    line-height:1.04;
+    max-width:14ch;
+    margin-bottom:22px;
+  }
+  .hero h1 em{font-style:normal;color:var(--rust);}
+  .hero p{
+    font-size:18px;
+    color:#c9d1c6;
+    max-width:46ch;
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-stats{
+    display:flex;gap:40px;
+    margin-top:64px;
+    padding-top:32px;
+    border-top:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .hero-stats div{font-family:'IBM Plex Mono',monospace;}
+  .hero-stats .num{font-size:28px;color:var(--rust);display:block;}
+  .hero-stats .label{font-size:12px;color:#9aa79a;text-transform:uppercase;letter-spacing:.06em;}
+
+  /* Diensten */
+  .diensten{padding:88px 0;}
+  .section-head{margin-bottom:48px;max-width:56ch;}
+  .section-head .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);
+    margin-bottom:12px;display:block;
+  }
+  .section-head h2{font-size:clamp(26px,3.4vw,38px);}
+  .diensten-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .dienst-card{
+    background:var(--bg-paper);
+    padding:32px 26px;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .dienst-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(27,36,32,.25);}
+  .dienst-card .mono{font-size:12px;color:var(--brass);margin-bottom:14px;display:block;}
+  .dienst-card h3{font-size:20px;margin-bottom:10px;}
+  .dienst-card p{font-size:14.5px;color:var(--text-muted);}
+
+  /* Werkwijze — genuinely sequential, numbers earn their place */
+  .werkwijze{background:var(--bg-dark);color:var(--text-light);padding:88px 0;}
+  .werkwijze .section-head h2{color:var(--text-light);}
+  .stappen{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:8px;}
+  .stap{border-left:2px solid var(--rust);padding-left:18px;}
+  .stap .mono{font-size:12px;color:var(--brass);display:block;margin-bottom:10px;}
+  .stap h3{font-size:17px;margin-bottom:8px;color:var(--text-light);font-family:'Work Sans',sans-serif;font-weight:600;}
+  .stap p{font-size:14px;color:#a9b3a6;}
+
+  /* Werk / voorbeelden — voor/na-swap bij hover of tik */
+  .werk{padding:88px 0;}
+  .werk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .werk-item{
+    aspect-ratio:4/3;
+    border-radius:2px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+  }
+  .werk-item .laag{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:16px;
+    transition:opacity .5s ease;
+  }
+  .werk-item .voor{background:linear-gradient(135deg,#d9d2bd,#c7bfa4);opacity:1;}
+  .werk-item .na{background:linear-gradient(135deg,#e7dfc9,#cdbf8f);opacity:0;}
+  .werk-item:hover .voor,.werk-item.getoond .voor{opacity:0;}
+  .werk-item:hover .na,.werk-item.getoond .na{opacity:1;}
+  .werk-item .tag{
+    align-self:flex-start;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--text-light);background:var(--rust);
+    padding:3px 8px;border-radius:2px;margin-bottom:8px;
+  }
+  .werk-item .caption{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--bg-dark);
+    background:var(--bg-paper);
+    padding:4px 9px;
+    align-self:flex-start;
+  }
+  .werk-item .caption span{display:block;font-size:10px;color:var(--text-muted);margin-top:2px;}
+  .werk-hint{margin-top:18px;font-size:12.5px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;}
+
+  /* Over ons */
+  .over{padding:88px 0;background:var(--bg-paper);}
+  .over-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .over p{color:var(--text-muted);font-size:15.5px;margin-bottom:16px;}
+  .over blockquote{
+    font-family:'Zilla Slab',serif;
+    font-size:20px;
+    font-style:italic;
+    color:var(--bg-dark);
+    border-left:3px solid var(--rust);
+    padding-left:20px;
+    margin-top:20px;
+  }
+  .over-photo{
+    background:var(--bg-dark);
+    aspect-ratio:1/1;
+    border-radius:2px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--text-light);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    opacity:.6;
+  }
+
+  /* Contact */
+  .contact{background:var(--bg-dark);color:var(--text-light);padding:88px 0 100px;}
+  .contact-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;}
+  .contact h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px;color:var(--text-light);}
+  .contact p{color:#c9d1c6;max-width:42ch;margin-bottom:28px;font-size:15.5px;}
+  .contact-info{display:flex;flex-direction:column;gap:14px;}
+  .contact-info a{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--brass);}
+  form{display:flex;flex-direction:column;gap:14px;}
+  form input, form textarea{
+    background:#26332c;
+    border:1px solid var(--line);
+    color:var(--text-light);
+    padding:13px 14px;
+    font-family:'Work Sans',sans-serif;
+    font-size:14px;
+    border-radius:2px;
+  }
+  form input::placeholder, form textarea::placeholder{color:#7d897c;}
+  form textarea{resize:vertical;min-height:90px;}
+  form .btn{align-self:flex-start;border:none;cursor:pointer;}
+
+  footer{background:var(--bg-dark);border-top:1px solid var(--line);padding:22px 0;}
+  footer .wrap{display:flex;justify-content:space-between;font-size:12.5px;color:#7d897c;font-family:'IBM Plex Mono',monospace;}
+
+  @media (max-width:820px){
+    nav{display:none;}
+    .diensten-grid, .stappen, .werk-grid{grid-template-columns:1fr;}
+    .over-inner, .contact-inner{grid-template-columns:1fr;}
+    .hero-stats{gap:28px;}
+  }
+
+  :focus-visible{outline:2px solid var(--rust);outline-offset:2px;}
+
+  /* Scroll-reveal */
+  [data-reveal]{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s cubic-bezier(.16,.8,.24,1), transform .7s cubic-bezier(.16,.8,.24,1);
+    transition-delay:var(--reveal-delay,0s);
+  }
+  [data-reveal].is-visible{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+    [data-reveal]{opacity:1 !important;transform:none !important;}
+    .werk-item .na{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-sentinel"></div>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Van Dijk <span>Klussen</span></div>
+    <nav>
+      <a href="#diensten">Diensten</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#werk">Ons werk</a>
+      <a href="#over">Over ons</a>
+    </nav>
+    <a href="#contact" class="btn">Offerte aanvragen</a>
+  </div>
+</header>
+
+<div class="header-spacer"></div>
+
+<div class="tape"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Klussenbedrijf · Regio Leiden</div>
+    <h1>Vakwerk dat <em>past</em>,<br>niet dat wat overblijft.</h1>
+    <p>Van een lekkende kraan tot een complete verbouwing. Wij meten eerst, praten dan, en werken pas als u weet waar u aan toe bent.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn">Gratis offerte aanvragen</a>
+      <a href="tel:0623456789" class="btn btn-ghost">Bel direct: 06 23 45 67 89</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="num">14</span><span class="label">Jaar ervaring</span></div>
+      <div><span class="num">230+</span><span class="label">Afgeronde klussen</span></div>
+      <div><span class="num">4.9</span><span class="label">Gemiddelde beoordeling</span></div>
+      <div><span class="num">48u</span><span class="label">Reactietijd offerte</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="tape"></div>
+
+<section class="diensten" id="diensten">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Diensten</span>
+      <h2>Eén aanspreekpunt voor alles wat u niet zelf wilt of kunt.</h2>
+    </div>
+    <div class="diensten-grid">
+      <div class="dienst-card" data-reveal style="--reveal-delay:0s">
+        <span class="mono">01</span>
+        <h3>Kleine klussen</h3>
+        <p>Kranen, deuren, planken, kastjes — alles wat op uw lijstje blijft staan totdat het niet meer hoeft.</p>
+      </div>
+      <div class="dienst-card" data-reveal style="--reveal-delay:.05s">
+        <span class="mono">02</span>
+        <h3>Badkamer &amp; keuken</h3>
+        <p>Van sloop tot tegelwerk en afwerking. Eén vast team, geen wisselende onderaannemers.</p>
+      </div>
+      <div class="dienst-card" data-reveal style="--reveal-delay:.1s">
+        <span class="mono">03</span>
+        <h3>Verbouwing</h3>
+        <p>Aanbouw, doorbraak of complete renovatie — inclusief vergunningaanvraag als dat nodig is.</p>
+      </div>
+      <div class="dienst-card" data-reveal style="--reveal-delay:.15s">
+        <span class="mono">04</span>
+        <h3>Schilderwerk</h3>
+        <p>Binnen en buiten, inclusief voorbereidend stukwerk zodat de verf ook echt blijft zitten.</p>
+      </div>
+      <div class="dienst-card" data-reveal style="--reveal-delay:.2s">
+        <span class="mono">05</span>
+        <h3>Tuin &amp; buiten</h3>
+        <p>Terras, schutting, buitenberging — alles wat weer en wind moet doorstaan.</p>
+      </div>
+      <div class="dienst-card" data-reveal style="--reveal-delay:.25s">
+        <span class="mono">06</span>
+        <h3>Onderhoudscontract</h3>
+        <p>Jaarlijkse check van uw woning, met voorrang op reparaties wanneer het echt nodig is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="werkwijze" id="werkwijze">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Werkwijze</span>
+      <h2>Vier stappen, geen verrassingen achteraf.</h2>
+    </div>
+    <div class="stappen">
+      <div class="stap" data-reveal style="--reveal-delay:0s">
+        <span class="mono">Stap 1</span>
+        <h3>Opname</h3>
+        <p>We komen langs, meten op, en luisteren naar wat u eigenlijk wilt — niet alleen wat er kapot is.</p>
+      </div>
+      <div class="stap" data-reveal style="--reveal-delay:.08s">
+        <span class="mono">Stap 2</span>
+        <h3>Offerte</h3>
+        <p>Vaste prijs, uitgesplitst per onderdeel. Geen kleine lettertjes, geen verrassingen achteraf.</p>
+      </div>
+      <div class="stap" data-reveal style="--reveal-delay:.16s">
+        <span class="mono">Stap 3</span>
+        <h3>Uitvoering</h3>
+        <p>Vast team, vaste planning. U weet vooraf wanneer we komen en hoelang het duurt.</p>
+      </div>
+      <div class="stap" data-reveal style="--reveal-delay:.24s">
+        <span class="mono">Stap 4</span>
+        <h3>Oplevering</h3>
+        <p>Samen lopen we de klus na. Pas tevreden als u het ook bent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="werk" id="werk">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Ons werk</span>
+      <h2>Een greep uit recente klussen.</h2>
+    </div>
+    <div class="werk-grid">
+      <div class="werk-item" data-reveal style="--reveal-delay:0s" tabindex="0" role="button" aria-label="Voor en na tonen: badkamer Oegstgeest">
+        <div class="laag voor"><span class="tag">Voor</span><span class="caption">Badkamer · Oegstgeest<span>Gedateerde tegels, matige indeling</span></span></div>
+        <div class="laag na"><span class="tag" style="background:var(--brass)">Na</span><span class="caption">Badkamer · Oegstgeest<span>Volledig gestript en herbouwd, 9 werkdagen</span></span></div>
+      </div>
+      <div class="werk-item" data-reveal style="--reveal-delay:.1s" tabindex="0" role="button" aria-label="Voor en na tonen: aanbouw Leiden">
+        <div class="laag voor"><span class="tag">Voor</span><span class="caption">Aanbouw · Leiden<span>Kleine keuken, geen extra ruimte</span></span></div>
+        <div class="laag na"><span class="tag" style="background:var(--brass)">Na</span><span class="caption">Aanbouw · Leiden<span>18m² erbij, inclusief vergunning</span></span></div>
+      </div>
+      <div class="werk-item" data-reveal style="--reveal-delay:.2s" tabindex="0" role="button" aria-label="Voor en na tonen: keuken Voorschoten">
+        <div class="laag voor"><span class="tag">Voor</span><span class="caption">Keuken · Voorschoten<span>Verouderd, weinig werkruimte</span></span></div>
+        <div class="laag na"><span class="tag" style="background:var(--brass)">Na</span><span class="caption">Keuken · Voorschoten<span>Nieuw eiland, 3 weken doorlooptijd</span></span></div>
+      </div>
+    </div>
+    <p class="werk-hint">Beweeg over een foto (of tik op mobiel) voor de voor/na-vergelijking.</p>
+  </div>
+</section>
+
+<section class="over" id="over">
+  <div class="wrap over-inner">
+    <div data-reveal>
+      <span class="eyebrow" style="color:var(--rust)">Over ons</span>
+      <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:18px;">Opgericht door iemand die het zelf ook liever goed dan snel gedaan wil zien.</h2>
+      <p>Van Dijk Klussen begon in 2011 als eenmanszaak en groeide uit tot een vast team van vakmensen. We nemen liever één klus minder aan dan dat we een belofte niet waarmaken.</p>
+      <blockquote>"Een klus is pas klaar als je hem zelf ook zo aan je moeder zou laten zien."</blockquote>
+    </div>
+    <div class="over-photo" data-reveal style="--reveal-delay:.1s">Foto van het team</div>
+  </div>
+</section>
+
+<div class="tape"></div>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-inner">
+    <div data-reveal>
+      <h2>Klaar om uw klus aan te pakken?</h2>
+      <p>Vul het formulier in of bel direct. We reageren binnen 48 uur met een eerste inschatting.</p>
+      <div class="contact-info">
+        <a href="tel:0623456789">📞 06 23 45 67 89</a>
+        <a href="mailto:info@vandijkklussen.nl">✉ info@vandijkklussen.nl</a>
+        <span class="mono" style="color:#c9d1c6;">📍 Werkgebied: Leiden e.o.</span>
+      </div>
+    </div>
+    <form data-reveal style="--reveal-delay:.1s" onsubmit="event.preventDefault(); this.reset(); alert('Bedankt! We nemen binnen 48 uur contact op.');">
+      <input type="text" placeholder="Naam" required>
+      <input type="tel" placeholder="Telefoonnummer" required>
+      <textarea placeholder="Vertel kort over de klus" required></textarea>
+      <button type="submit" class="btn">Offerte aanvragen</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Van Dijk Klussen</span>
+    <span>Vakwerk uit uw buurt</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var revealEls = document.querySelectorAll("[data-reveal]");
+  if(prefersReduced){
+    revealEls.forEach(function(el){ el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
+      });
+    }, {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  var header = document.querySelector("header");
+  var sentinel = document.querySelector(".scroll-sentinel");
+  if(header && sentinel){
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){ header.classList.toggle("scrolled", !entry.isIntersecting); });
+    }, {threshold:0});
+    navIo.observe(sentinel);
+  }
+
+  /* Voor/na: tik-toggle voor touch/mobiel (hover werkt al via CSS op desktop) */
+  document.querySelectorAll(".werk-item").forEach(function(item){
+    item.addEventListener("click", function(){ item.classList.toggle("getoond"); });
+    item.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); item.classList.toggle("getoond"); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

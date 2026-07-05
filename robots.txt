@@ -1,0 +1,25 @@
+# Startpuntonline — robots.txt
+# Alles toegankelijk voor zoekmachines en AI-crawlers.
+# Expliciet toegestaan i.p.v. impliciet, zodat een host/CDN
+# (bijv. Cloudflare) dit niet per ongeluk alsnog blokkeert.
+
+User-agent: *
+Allow: /
+
+# Bekende AI-crawlers expliciet toegestaan (voor GEO/AEO-zichtbaarheid)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.startpuntonline.nl/sitemap.xml
