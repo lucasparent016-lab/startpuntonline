@@ -106,6 +106,7 @@ section{padding:84px 0;}
 .prijs-card h3{font-size:18px;margin-bottom:6px;}
 .prijs-card .prijs{font-family:'Space Grotesk';font-size:38px;margin:14px 0 6px;}
 .prijs-card .prijs span{font-size:14px;font-family:'Inter';color:var(--text-muted);font-weight:400;}
+.prijs-card .prijs .vanaf{font-size:20px;color:inherit;font-weight:inherit;}
 .prijs-card ul{list-style:none;margin-top:20px;}
 .prijs-card li{font-size:14px;color:var(--text-muted);padding:7px 0;border-top:1px solid #f0ece0;}
 .prijs-card li:first-child{border-top:none;}
