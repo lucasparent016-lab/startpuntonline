@@ -2,6 +2,8 @@
 :root{
   --bg-dark:#10151F;
   --bg-light:#F6F3EC;
+  --bg-light-warm:#EEDDB8;
+  --bg-light-cool:#D9E8E2;
   --amber:#E8A33D;
   --teal:#2F6F62;
   --line:#232B3A;
@@ -87,7 +89,7 @@ section{padding:84px 0;}
 .stap p{font-size:13.5px;color:#9aa1af;}
 
 /* Portfolio / voorbeeld */
-.voorbeeld{background:var(--bg-light);}
+.light-flow{background:linear-gradient(180deg,var(--bg-light) 0%,var(--bg-light-warm) 50%,var(--bg-light-cool) 100%);}
 .voorbeeld-card{background:var(--bg-dark);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-bottom:28px;}
 .voorbeeld-card.reverse .voorbeeld-visual{order:-1;}
 .voorbeeld-text{padding:44px;color:var(--bg-light);}
@@ -116,7 +118,6 @@ section{padding:84px 0;}
 .prijs-faq p{color:var(--text-muted);font-size:14.5px;margin-top:10px;}
 
 /* Testimonials */
-.testimonials{background:var(--bg-light);}
 .testi-placeholder{border:1.5px dashed #cfc8b3;border-radius:12px;padding:44px;text-align:center;color:var(--text-muted);}
 .testi-placeholder .mono{color:var(--teal);font-size:12px;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:10px;}
 .testi-placeholder h3{color:var(--text-dark);font-size:19px;margin-bottom:10px;}
