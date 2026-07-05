@@ -128,6 +128,35 @@
     color:var(--text-light);
     padding:88px 0 96px;
   }
+  .hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start;}
+  .hero-visual{
+    background:var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    margin-top:6px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.5);
+  }
+  .hero-visual svg{display:block;width:100%;height:auto;}
+
+  /* Blauwdruk-animatie: bouwtekening die zichzelf tekent en in een lus vervaagt */
+  @keyframes bp-cycle{0%{opacity:0;}3%{opacity:1;}86%{opacity:1;}94%{opacity:0;}100%{opacity:0;}}
+  @keyframes bp-drift{0%{transform:scale(1);}100%{transform:scale(1.03);}}
+  @keyframes bp-d1{0%,4%{stroke-dashoffset:1;animation-timing-function:ease-in-out;}22%,100%{stroke-dashoffset:0;}}
+  @keyframes bp-d2{0%,20%{stroke-dashoffset:1;animation-timing-function:ease-in-out;}33%,100%{stroke-dashoffset:0;}}
+  @keyframes bp-d3{0%,31%{stroke-dashoffset:1;animation-timing-function:ease-in-out;}42%,100%{stroke-dashoffset:0;}}
+  @keyframes bp-d4{0%,40%{stroke-dashoffset:1;animation-timing-function:ease-in-out;}54%,100%{stroke-dashoffset:0;}}
+  @keyframes bp-d5{0%,50%{stroke-dashoffset:1;animation-timing-function:ease-in-out;}62%,100%{stroke-dashoffset:0;}}
+  @keyframes bp-l1{0%,52%{opacity:0;}58%,100%{opacity:1;}}
+  @keyframes bp-l2{0%,62%{opacity:0;}68%,100%{opacity:1;}}
+  .bp-svg{animation:bp-cycle 16s linear infinite;}
+  .bp-group{transform-origin:400px 250px;animation:bp-drift 16s linear infinite;}
+  .bp-d1{animation:bp-d1 16s linear infinite;}
+  .bp-d2{animation:bp-d2 16s linear infinite;}
+  .bp-d3{animation:bp-d3 16s linear infinite;}
+  .bp-d4{animation:bp-d4 16s linear infinite;}
+  .bp-d5{animation:bp-d5 16s linear infinite;}
+  .bp-l1{animation:bp-l1 16s linear infinite;}
+  .bp-l2{animation:bp-l2 16s linear infinite;}
   .hero .eyebrow{
     font-family:'IBM Plex Mono',monospace;
     font-size:12px;
@@ -313,7 +342,8 @@
     nav a{padding:14px 0;font-size:16px;border-bottom:1px solid rgba(241,236,222,.1);}
     .btn.nav-cta{display:block;margin-top:16px;text-align:center;}
     .diensten-grid, .stappen, .werk-grid{grid-template-columns:1fr;}
-    .over-inner, .contact-inner{grid-template-columns:1fr;}
+    .over-inner, .contact-inner, .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;max-width:420px;margin:0 auto;}
     .hero-stats{gap:28px;}
   }
 
@@ -333,6 +363,11 @@
     *{transition:none !important;}
     [data-reveal]{opacity:1 !important;transform:none !important;}
     .werk-item .na{transition:none !important;}
+    .bp-svg,.bp-group,.bp-d1,.bp-d2,.bp-d3,.bp-d4,.bp-d5,.bp-l1,.bp-l2{animation:none !important;}
+    .bp-svg{opacity:1;}
+    .bp-group{transform:none;}
+    .bp-d1,.bp-d2,.bp-d3,.bp-d4,.bp-d5{stroke-dashoffset:0;}
+    .bp-l1,.bp-l2{opacity:1;}
   }
 </style>
 </head>
@@ -364,19 +399,46 @@
 <div class="tape"></div>
 
 <section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Klussenbedrijf · Regio Leiden</div>
-    <h1>Vakwerk dat <em>past</em>,<br>niet dat wat overblijft.</h1>
-    <p>Van een lekkende kraan tot een complete verbouwing. Wij meten eerst, praten dan, en werken pas als u weet waar u aan toe bent.</p>
-    <div class="hero-ctas">
-      <a href="#contact" class="btn">Gratis offerte aanvragen</a>
-      <a href="tel:0623456789" class="btn btn-ghost">Bel direct: 06 23 45 67 89</a>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Klussenbedrijf · Regio Leiden</div>
+      <h1>Vakwerk dat <em>past</em>,<br>niet dat wat overblijft.</h1>
+      <p>Van een lekkende kraan tot een complete verbouwing. Wij meten eerst, praten dan, en werken pas als u weet waar u aan toe bent.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn">Gratis offerte aanvragen</a>
+        <a href="tel:0623456789" class="btn btn-ghost">Bel direct: 06 23 45 67 89</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="num">14</span><span class="label">Jaar ervaring</span></div>
+        <div><span class="num">230+</span><span class="label">Afgeronde klussen</span></div>
+        <div><span class="num">4.9</span><span class="label">Gemiddelde beoordeling</span></div>
+        <div><span class="num">48u</span><span class="label">Reactietijd offerte</span></div>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div><span class="num">14</span><span class="label">Jaar ervaring</span></div>
-      <div><span class="num">230+</span><span class="label">Afgeronde klussen</span></div>
-      <div><span class="num">4.9</span><span class="label">Gemiddelde beoordeling</span></div>
-      <div><span class="num">48u</span><span class="label">Reactietijd offerte</span></div>
+    <div class="hero-visual">
+      <svg class="bp-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bouwtekening die zichzelf tekent">
+        <defs>
+          <pattern id="bp-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40,0 H0 V40" fill="none" stroke="var(--text-light)" stroke-opacity="0.09" stroke-width="1"></path>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="800" height="500" fill="url(#bp-grid)"></rect>
+        <g class="bp-group">
+          <path class="bp-d1" d="M140,100 H540 V390 H140 Z" pathLength="1" fill="none" stroke="var(--text-light)" stroke-width="3" stroke-dasharray="1"></path>
+          <path class="bp-d2" d="M460,120 H520 V240 H460 Z" pathLength="1" fill="none" stroke="var(--text-light)" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="1"></path>
+          <path class="bp-d2" d="M390,100 V210 M390,270 V390" pathLength="1" fill="none" stroke="var(--rust)" stroke-width="3" stroke-dasharray="1"></path>
+          <path class="bp-d3" d="M390,270 L450,270 A60,60 0 0 0 390,210" pathLength="1" fill="none" stroke="var(--rust)" stroke-width="1.5" stroke-dasharray="1"></path>
+          <path class="bp-d4" d="M140,62 V78 M140,70 H540 M540,62 V78" pathLength="1" fill="none" stroke="var(--text-light)" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="1"></path>
+          <path class="bp-d4" d="M572,100 H588 M580,100 V390 M572,390 H588" pathLength="1" fill="none" stroke="var(--text-light)" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="1"></path>
+          <path class="bp-d5" d="M678,350 A18,18 0 1 1 642,350 A18,18 0 1 1 678,350 M660,324 V376 M634,350 H686" pathLength="1" fill="none" stroke="var(--text-light)" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="1"></path>
+          <g style="font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;">
+            <text class="bp-l1" x="340" y="56" text-anchor="middle" fill="var(--text-light)" fill-opacity="0.75" font-size="15" letter-spacing="2">520 CM</text>
+            <text class="bp-l1" x="604" y="245" text-anchor="middle" fill="var(--text-light)" fill-opacity="0.75" font-size="15" letter-spacing="2" transform="rotate(90 604 245)">340 CM</text>
+            <text class="bp-l1" x="390" y="422" text-anchor="middle" fill="var(--rust)" font-size="14" letter-spacing="3">NIEUWE WAND</text>
+            <text class="bp-l2" x="140" y="458" text-anchor="start" fill="var(--text-light)" fill-opacity="0.45" font-size="13" letter-spacing="2">VAN DIJK KLUSSEN · WERKTEKENING Nº 03 · SCHAAL 1:50</text>
+          </g>
+        </g>
+      </svg>
     </div>
   </div>
 </section>
