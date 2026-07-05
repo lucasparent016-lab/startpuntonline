@@ -213,4 +213,53 @@
       if (!dotsRunning) drawDots(0);
     });
   }
+
+  /* 6. Typewriter-effect op de URL in de browser-mockup: typen, wissen, herhalen */
+  var urlEl = document.querySelector(".browserbar .url");
+  if (urlEl && !prefersReduced) {
+    var urlFullText = urlEl.textContent.trim();
+    var urlTextSpan = document.createElement("span");
+    var urlCursorSpan = document.createElement("span");
+    urlCursorSpan.className = "url-cursor";
+    urlEl.textContent = "";
+    urlEl.appendChild(urlTextSpan);
+    urlEl.appendChild(urlCursorSpan);
+
+    var TYPE_SPEED = 90;
+    var DELETE_SPEED = 50;
+    var PAUSE_AFTER_TYPE = 1400;
+    var PAUSE_AFTER_DELETE = 500;
+    var urlCharIndex = 0;
+    var urlTyping = true;
+    var urlRunning = false;
+    var urlTimer = null;
+
+    function urlTick() {
+      if (!urlRunning) return;
+      var delay;
+      if (urlTyping) {
+        urlCharIndex++;
+        urlTextSpan.textContent = urlFullText.slice(0, urlCharIndex);
+        delay = urlCharIndex >= urlFullText.length ? PAUSE_AFTER_TYPE : TYPE_SPEED;
+        if (urlCharIndex >= urlFullText.length) urlTyping = false;
+      } else {
+        urlCharIndex--;
+        urlTextSpan.textContent = urlFullText.slice(0, urlCharIndex);
+        delay = urlCharIndex <= 0 ? PAUSE_AFTER_DELETE : DELETE_SPEED;
+        if (urlCharIndex <= 0) urlTyping = true;
+      }
+      urlTimer = setTimeout(urlTick, delay);
+    }
+
+    function startUrlTyping() { if (!urlRunning) { urlRunning = true; urlTick(); } }
+    function stopUrlTyping() { urlRunning = false; clearTimeout(urlTimer); urlTimer = null; }
+
+    /* Alleen laten typen als de mockup daadwerkelijk in beeld is (performance) */
+    var urlObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) startUrlTyping(); else stopUrlTyping();
+      });
+    }, { threshold: 0.2 });
+    urlObserver.observe(urlEl);
+  }
 })();
