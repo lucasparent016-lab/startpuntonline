@@ -115,7 +115,7 @@
   .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
   .team-card{text-align:center;transition:transform .3s ease;}
   .team-card:hover{transform:translateY(-4px);}
-  .team-photo{aspect-ratio:1/1;background:var(--ink);border-radius:50%;margin:0 auto 16px;max-width:150px;transition:box-shadow .3s ease;}
+  .team-photo{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--ink);border-radius:50%;margin:0 auto 16px;max-width:150px;transition:box-shadow .3s ease;}
   .team-card:hover .team-photo{box-shadow:0 14px 30px -12px rgba(43,36,32,.35);}
   .team-card h3{font-size:16px;}
   .team-card span{font-size:13px;color:var(--muted);}
@@ -126,6 +126,8 @@
   .resultaten-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
   .resultaat{aspect-ratio:4/5;border-radius:14px;position:relative;overflow:hidden;cursor:pointer;}
   .resultaat .laag{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;transition:opacity .5s ease;}
+  .resultaat .laag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+  .resultaat .laag-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;}
   .resultaat .voor{background:linear-gradient(160deg,#e7ddd0,#cfc0ac);opacity:1;}
   .resultaat .na{background:linear-gradient(160deg,#e9c9b8,#c98a68);opacity:0;}
   .resultaat:hover .voor,.resultaat.getoond .voor{opacity:0;}
@@ -252,16 +254,34 @@
     </div>
     <div class="resultaten-grid">
       <div class="resultaat" data-reveal style="--reveal-delay:0s" tabindex="0" role="button" aria-label="Voor en na tonen: kleuradvies">
-        <div class="laag voor"><span class="tag">Voor</span><span class="caption">Uitgegroeide kleur</span></div>
-        <div class="laag na"><span class="tag" style="background:var(--clay)">Na</span><span class="caption">Balayage, 3 uur behandeling</span></div>
+        <div class="laag voor">
+          <img src="images/kapper/kleuradvies-voor.jpg" alt="Haar voor het kleuradvies: uitgegroeide, egale kleur">
+          <div class="laag-text"><span class="tag">Voor</span><span class="caption">Uitgegroeide kleur</span></div>
+        </div>
+        <div class="laag na">
+          <img src="images/kapper/kleuradvies-na.jpg" alt="Haar na balayage-kleurbehandeling, warme highlights">
+          <div class="laag-text"><span class="tag" style="background:var(--clay)">Na</span><span class="caption">Balayage, 3 uur behandeling</span></div>
+        </div>
       </div>
       <div class="resultaat" data-reveal style="--reveal-delay:.1s" tabindex="0" role="button" aria-label="Voor en na tonen: knipbeurt">
-        <div class="laag voor"><span class="tag">Voor</span><span class="caption">Lange, zware lengtes</span></div>
-        <div class="laag na"><span class="tag" style="background:var(--clay)">Na</span><span class="caption">Laagjes, luchtige finish</span></div>
+        <div class="laag voor">
+          <img src="images/kapper/knipbeurt-voor.jpg" alt="Lang, zwaar haar voor de knipbeurt">
+          <div class="laag-text"><span class="tag">Voor</span><span class="caption">Lange, zware lengtes</span></div>
+        </div>
+        <div class="laag na">
+          <img src="images/kapper/knipbeurt-na.jpg" alt="Kort, gelaagd kapsel na de knipbeurt, luchtige finish">
+          <div class="laag-text"><span class="tag" style="background:var(--clay)">Na</span><span class="caption">Laagjes, luchtige finish</span></div>
+        </div>
       </div>
       <div class="resultaat" data-reveal style="--reveal-delay:.2s" tabindex="0" role="button" aria-label="Voor en na tonen: gezichtsbehandeling">
-        <div class="laag voor"><span class="tag">Voor</span><span class="caption">Doffe, vermoeide huid</span></div>
-        <div class="laag na"><span class="tag" style="background:var(--clay)">Na</span><span class="caption">Frisse teint na behandeling</span></div>
+        <div class="laag voor">
+          <img src="images/kapper/gezicht-voor.jpg" alt="Huid voor de gezichtsbehandeling">
+          <div class="laag-text"><span class="tag">Voor</span><span class="caption">Doffe, vermoeide huid</span></div>
+        </div>
+        <div class="laag na">
+          <img src="images/kapper/gezicht-na.jpg" alt="Frisse, stralende huid na de gezichtsbehandeling">
+          <div class="laag-text"><span class="tag" style="background:var(--clay)">Na</span><span class="caption">Frisse teint na behandeling</span></div>
+        </div>
       </div>
     </div>
     <p class="resultaten-hint">Beweeg over een foto (of tik op mobiel) voor de voor/na-vergelijking.</p>
@@ -275,9 +295,9 @@
       <h2>De mensen achter Meraki.</h2>
     </div>
     <div class="team-grid">
-      <div class="team-card" data-reveal style="--reveal-delay:0s"><div class="team-photo"></div><h3>Foto</h3><span>Eigenaar &amp; kapper</span><p>15 jaar ervaring, gespecialiseerd in kleuradvies op maat.</p></div>
-      <div class="team-card" data-reveal style="--reveal-delay:.1s"><div class="team-photo"></div><h3>Foto</h3><span>Kapper</span><p>Vooral thuis in moderne knipsels en heren-styling.</p></div>
-      <div class="team-card" data-reveal style="--reveal-delay:.2s"><div class="team-photo"></div><h3>Foto</h3><span>Beautyspecialist</span><p>Rustgevende gezichtsbehandelingen, afgestemd op uw huid.</p></div>
+      <div class="team-card" data-reveal style="--reveal-delay:0s"><img class="team-photo" src="images/kapper/eigenaar.jpg" alt="Eigenaar en kapper van Salon Meraki"><h3>Foto</h3><span>Eigenaar &amp; kapper</span><p>15 jaar ervaring, gespecialiseerd in kleuradvies op maat.</p></div>
+      <div class="team-card" data-reveal style="--reveal-delay:.1s"><img class="team-photo" src="images/kapper/kapper.jpg" alt="Kapper bij Salon Meraki, gespecialiseerd in herenstyling"><h3>Foto</h3><span>Kapper</span><p>Vooral thuis in moderne knipsels en heren-styling.</p></div>
+      <div class="team-card" data-reveal style="--reveal-delay:.2s"><img class="team-photo" src="images/kapper/beautyspecialist.jpg" alt="Beautyspecialist van Salon Meraki"><h3>Foto</h3><span>Beautyspecialist</span><p>Rustgevende gezichtsbehandelingen, afgestemd op uw huid.</p></div>
     </div>
   </div>
 </section>

@@ -241,6 +241,8 @@
     padding:16px;
     transition:opacity .5s ease;
   }
+  .werk-item .laag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+  .werk-item .laag-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;}
   .werk-item .voor{background:linear-gradient(135deg,#d9d2bd,#c7bfa4);opacity:1;}
   .werk-item .na{background:linear-gradient(135deg,#e7dfc9,#cdbf8f);opacity:0;}
   .werk-item:hover .voor,.werk-item.getoond .voor{opacity:0;}
@@ -277,14 +279,12 @@
     margin-top:20px;
   }
   .over-photo{
-    background:var(--bg-dark);
+    display:block;
+    width:100%;
     aspect-ratio:1/1;
+    object-fit:cover;
     border-radius:2px;
-    display:flex;align-items:center;justify-content:center;
-    color:var(--text-light);
-    font-family:'IBM Plex Mono',monospace;
-    font-size:13px;
-    opacity:.6;
+    background:var(--bg-dark);
   }
 
   /* Contact */
@@ -525,16 +525,34 @@
     </div>
     <div class="werk-grid">
       <div class="werk-item" data-reveal style="--reveal-delay:0s" tabindex="0" role="button" aria-label="Voor en na tonen: badkamer Oegstgeest">
-        <div class="laag voor"><span class="tag">Voor</span><span class="caption">Badkamer · Oegstgeest<span>Gedateerde tegels, matige indeling</span></span></div>
-        <div class="laag na"><span class="tag" style="background:var(--brass)">Na</span><span class="caption">Badkamer · Oegstgeest<span>Volledig gestript en herbouwd, 9 werkdagen</span></span></div>
+        <div class="laag voor">
+          <img src="images/klussenbedrijf/badkamer-voor.jpg" alt="Badkamer in Oegstgeest voor de renovatie: gedateerde tegels en matige indeling">
+          <div class="laag-text"><span class="tag">Voor</span><span class="caption">Badkamer · Oegstgeest<span>Gedateerde tegels, matige indeling</span></span></div>
+        </div>
+        <div class="laag na">
+          <img src="images/klussenbedrijf/badkamer-na.jpg" alt="Badkamer in Oegstgeest na de renovatie: volledig gestript en herbouwd">
+          <div class="laag-text"><span class="tag" style="background:var(--brass)">Na</span><span class="caption">Badkamer · Oegstgeest<span>Volledig gestript en herbouwd, 9 werkdagen</span></span></div>
+        </div>
       </div>
       <div class="werk-item" data-reveal style="--reveal-delay:.1s" tabindex="0" role="button" aria-label="Voor en na tonen: aanbouw Leiden">
-        <div class="laag voor"><span class="tag">Voor</span><span class="caption">Aanbouw · Leiden<span>Kleine keuken, geen extra ruimte</span></span></div>
-        <div class="laag na"><span class="tag" style="background:var(--brass)">Na</span><span class="caption">Aanbouw · Leiden<span>18m² erbij, inclusief vergunning</span></span></div>
+        <div class="laag voor">
+          <img src="images/klussenbedrijf/aanbouw-voor.jpg" alt="Woning in Leiden voor de aanbouw, nog in ruwbouw">
+          <div class="laag-text"><span class="tag">Voor</span><span class="caption">Aanbouw · Leiden<span>Kleine keuken, geen extra ruimte</span></span></div>
+        </div>
+        <div class="laag na">
+          <img src="images/klussenbedrijf/aanbouw-na.jpg" alt="Moderne aanbouw in Leiden met grote ramen, na oplevering">
+          <div class="laag-text"><span class="tag" style="background:var(--brass)">Na</span><span class="caption">Aanbouw · Leiden<span>18m² erbij, inclusief vergunning</span></span></div>
+        </div>
       </div>
       <div class="werk-item" data-reveal style="--reveal-delay:.2s" tabindex="0" role="button" aria-label="Voor en na tonen: keuken Voorschoten">
-        <div class="laag voor"><span class="tag">Voor</span><span class="caption">Keuken · Voorschoten<span>Verouderd, weinig werkruimte</span></span></div>
-        <div class="laag na"><span class="tag" style="background:var(--brass)">Na</span><span class="caption">Keuken · Voorschoten<span>Nieuw eiland, 3 weken doorlooptijd</span></span></div>
+        <div class="laag voor">
+          <img src="images/klussenbedrijf/keuken-voor.jpg" alt="Verouderde keuken in Voorschoten voor de renovatie">
+          <div class="laag-text"><span class="tag">Voor</span><span class="caption">Keuken · Voorschoten<span>Verouderd, weinig werkruimte</span></span></div>
+        </div>
+        <div class="laag na">
+          <img src="images/klussenbedrijf/keuken-na.jpg" alt="Moderne keuken met eiland in Voorschoten, na de renovatie">
+          <div class="laag-text"><span class="tag" style="background:var(--brass)">Na</span><span class="caption">Keuken · Voorschoten<span>Nieuw eiland, 3 weken doorlooptijd</span></span></div>
+        </div>
       </div>
     </div>
     <p class="werk-hint">Beweeg over een foto (of tik op mobiel) voor de voor/na-vergelijking.</p>
@@ -549,7 +567,7 @@
       <p>Van Dijk Klussen begon in 2011 als eenmanszaak en groeide uit tot een vast team van vakmensen. We nemen liever één klus minder aan dan dat we een belofte niet waarmaken.</p>
       <blockquote>"Een klus is pas klaar als je hem zelf ook zo aan je moeder zou laten zien."</blockquote>
     </div>
-    <div class="over-photo" data-reveal style="--reveal-delay:.1s">Foto van het team</div>
+    <img class="over-photo" data-reveal style="--reveal-delay:.1s" src="images/klussenbedrijf/team.jpg" alt="Het team van Van Dijk Klussen aan het werk">
   </div>
 </section>
 
