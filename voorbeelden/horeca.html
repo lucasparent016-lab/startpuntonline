@@ -69,12 +69,34 @@
   .btn:hover{filter:brightness(1.1);}
   .btn-outline{background:transparent;border:1px solid var(--muted);color:var(--paper);}
 
-  .hero{padding:90px 0 100px;position:relative;}
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .hero{padding:90px 0 100px;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);z-index:1;}
+  .hero .wrap{position:relative;z-index:1;}
   .hero .eyebrow{font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
   .hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1.06;max-width:14ch;margin-bottom:22px;}
   .hero p{color:var(--muted);max-width:44ch;margin-bottom:32px;font-size:16.5px;}
   .hero-ctas{display:flex;gap:14px;}
+
+  /* Rimpelingen: langzaam uitdijende, vervagende cirkelranden achter de tekst */
+  .hero-ripples{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+  .ripple{
+    position:absolute;
+    right:-60px;
+    bottom:-80px;
+    width:180px;height:180px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    opacity:0;
+    animation:ripple 9s ease-out infinite;
+  }
+  .ripple:nth-child(2){animation-delay:2.25s;}
+  .ripple:nth-child(3){animation-delay:4.5s;}
+  .ripple:nth-child(4){animation-delay:6.75s;}
+  @keyframes ripple{
+    0%{transform:scale(.4);opacity:.18;}
+    55%{opacity:.1;}
+    100%{transform:scale(5.2);opacity:0;}
+  }
 
   section{padding:80px 0;}
   .section-head{max-width:52ch;margin-bottom:44px;}
@@ -167,6 +189,7 @@
     *{transition:none !important;}
     [data-reveal]{opacity:1 !important;transform:none !important;}
     .sfeer-item:hover .zoom-laag{transform:none !important;}
+    .hero-ripples{display:none;}
   }
 </style>
 </head>
@@ -195,6 +218,12 @@
 <div class="header-spacer"></div>
 
 <section class="hero">
+  <div class="hero-ripples" aria-hidden="true">
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+  </div>
   <div class="wrap" data-reveal>
     <div class="eyebrow">Bistro &amp; wijnbar · Leiden</div>
     <h1>Kleine kaart, grote aandacht.</h1>
