@@ -145,4 +145,72 @@
       window.addEventListener("resize", paint);
     });
   }
+
+  /* 5. Golvend stippenraster op de achtergrond van de hero */
+  var dotsCanvas = document.querySelector(".hero-dots");
+  if (dotsCanvas) {
+    var dotsCtx = dotsCanvas.getContext("2d");
+    var heroSection = dotsCanvas.closest(".hero");
+    var SPACING = 26;   /* rasterafstand, gelijk aan het oude CSS-stippenpatroon */
+    var RADIUS = 1;     /* stipgrootte, gelijk aan het oude CSS-stippenpatroon */
+    var AMPLITUDE = 5;  /* golfhoogte in px */
+    var WAVELENGTH = 220;
+    var SPEED = 0.0018;
+    var dotsRunning = false;
+    var dpr = window.devicePixelRatio || 1;
+
+    function sizeDotsCanvas() {
+      var w = heroSection.clientWidth;
+      var h = heroSection.clientHeight;
+      dotsCanvas.width = w * dpr;
+      dotsCanvas.height = h * dpr;
+      dotsCanvas.style.width = w + "px";
+      dotsCanvas.style.height = h + "px";
+      dotsCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawDots(t) {
+      var w = heroSection.clientWidth;
+      var h = heroSection.clientHeight;
+      dotsCtx.clearRect(0, 0, w, h);
+      dotsCtx.fillStyle = "rgba(232,163,61,.14)";
+      for (var y = 0; y <= h + SPACING; y += SPACING) {
+        for (var x = 0; x <= w + SPACING; x += SPACING) {
+          var offsetY = Math.sin(x / WAVELENGTH + t * SPEED + y / 140) * AMPLITUDE;
+          dotsCtx.beginPath();
+          dotsCtx.arc(x, y + offsetY, RADIUS, 0, Math.PI * 2);
+          dotsCtx.fill();
+        }
+      }
+    }
+
+    function dotsLoop(t) {
+      if (!dotsRunning) return;
+      drawDots(t);
+      requestAnimationFrame(dotsLoop);
+    }
+
+    sizeDotsCanvas();
+    drawDots(0);
+
+    if (!prefersReduced) {
+      /* Alleen laten golven als de hero daadwerkelijk in beeld is (performance) */
+      var dotsObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !dotsRunning) {
+            dotsRunning = true;
+            requestAnimationFrame(dotsLoop);
+          } else if (!entry.isIntersecting) {
+            dotsRunning = false;
+          }
+        });
+      }, { threshold: 0 });
+      dotsObserver.observe(heroSection);
+    }
+
+    window.addEventListener("resize", function () {
+      sizeDotsCanvas();
+      if (!dotsRunning) drawDots(0);
+    });
+  }
 })();
