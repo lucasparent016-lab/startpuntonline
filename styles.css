@@ -33,13 +33,17 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;}
 .logo span{color:var(--amber);}
 nav{display:flex;align-items:center;gap:30px;font-size:14px;}
 nav a{opacity:.8;transition:opacity .15s;}
-nav a:hover,nav a.active{opacity:1;}
-nav a.active{color:var(--amber);}
+nav a.active{opacity:1;color:var(--amber);}
+@media (hover:hover) and (pointer:fine){
+  nav a:hover{opacity:1;}
+}
 .btn.nav-cta{display:none;}
 .btn{display:inline-block;background:var(--amber);color:var(--bg-dark);font-family:'Inter',sans-serif;font-weight:600;font-size:14px;padding:12px 22px;border-radius:6px;transition:transform .15s,filter .15s;border:none;cursor:pointer;}
-.btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
 .btn-ghost{background:transparent;border:1.5px solid rgba(246,243,236,.35);color:var(--bg-light);}
-.btn-ghost:hover{background:rgba(246,243,236,.08);}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+  .btn-ghost:hover{background:rgba(246,243,236,.08);}
+}
 
 /* Hamburger-knop (alleen zichtbaar op mobiel) */
 .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;background:none;border:none;padding:8px;cursor:pointer;}
@@ -173,13 +177,13 @@ footer .wrap{display:flex;justify-content:space-between;font-size:12px;color:#6b
     opacity:0;
     transform:translateY(-8px);
     visibility:hidden;
-    transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;
+    transition:opacity .18s ease-out,transform .18s ease-out,visibility 0s linear .18s;
   }
   nav.nav-open{
     opacity:1;
     transform:translateY(0);
     visibility:visible;
-    transition:opacity .18s ease,transform .18s ease,visibility 0s linear 0s;
+    transition:opacity .18s ease-out,transform .18s ease-out,visibility 0s linear 0s;
   }
   nav a{padding:14px 0;font-size:16px;border-bottom:1px solid rgba(246,243,236,.1);}
   nav a.active{border-color:rgba(232,163,61,.3);}
@@ -244,7 +248,6 @@ header.scrolled{
 
 /* Voorbeeld-kaart: hover-showcase i.p.v. statisch plaatje */
 .voorbeeld-card{transition:transform .4s ease, box-shadow .4s ease;}
-.voorbeeld-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -24px rgba(0,0,0,.45);}
 .voorbeeld-visual{position:relative;}
 .voorbeeld-visual::after{
   content:"Bekijk live voorbeeld →";
@@ -253,22 +256,26 @@ header.scrolled{
   font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
   opacity:0;transition:opacity .3s ease;
 }
-.voorbeeld-card:hover .voorbeeld-visual::after{opacity:1;}
 
 /* Dienst-kaart hover */
 .dienst-card{transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
-.dienst-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(16,21,31,.25);border-color:var(--amber);}
 
 /* Kaart-hover op de overige pagina's: consistente taal, zelfde timing/afstand */
 .prijs-card,.waarde,.dienst-detail{transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
-.prijs-card:hover,.waarde:hover,.dienst-detail:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(16,21,31,.25);border-color:var(--amber);}
-.prijs-card.highlight:hover{border-color:var(--amber);}
+
+@media (hover:hover) and (pointer:fine){
+  .voorbeeld-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -24px rgba(0,0,0,.45);}
+  .voorbeeld-card:hover .voorbeeld-visual::after{opacity:1;}
+  .dienst-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(16,21,31,.25);border-color:var(--amber);}
+  .prijs-card:hover,.waarde:hover,.dienst-detail:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(16,21,31,.25);border-color:var(--amber);}
+  .prijs-card.highlight:hover{border-color:var(--amber);}
+}
 
 /* Custom cursor — alleen desktop met fijne pointer, wordt via JS toegevoegd */
 #cursor-dot,#cursor-ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
 #cursor-dot{width:6px;height:6px;background:var(--amber);}
-#cursor-ring{width:32px;height:32px;border:1.5px solid rgba(232,163,61,.5);transition:width .2s ease,height .2s ease,border-color .2s ease;}
-#cursor-ring.hovering{width:52px;height:52px;border-color:var(--amber);}
+#cursor-ring{width:32px;height:32px;border:1.5px solid rgba(232,163,61,.5);transition:transform .2s ease,border-color .2s ease;}
+#cursor-ring.hovering{transform:translate(-50%,-50%) scale(1.625);border-color:var(--amber);}
 
 /* Verplichte fallback: reduced motion zet alles uit of neutraal */
 @media (prefers-reduced-motion:reduce){

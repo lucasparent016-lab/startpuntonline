@@ -63,7 +63,6 @@
   .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
   .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
   .btn{display:inline-block;background:var(--clay);color:#fff;font-family:'Manrope';font-weight:600;font-size:13.5px;padding:12px 24px;border-radius:30px;transition:filter .15s;}
-  .btn:hover{filter:brightness(1.08);}
   .btn-outline{background:transparent;border:1.5px solid var(--ink);color:var(--ink);}
 
   .hero{padding:80px 0 90px;text-align:center;position:relative;overflow:hidden;}
@@ -106,7 +105,6 @@
 
   .diensten-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
   .dienst{background:var(--bg);padding:34px 26px;text-align:center;transition:transform .3s ease, box-shadow .3s ease;position:relative;}
-  .dienst:hover{transform:translateY(-4px);box-shadow:0 20px 40px -22px rgba(43,36,32,.2);z-index:1;}
   .dienst h3{font-size:18px;margin-bottom:8px;}
   .dienst p{color:var(--muted);font-size:14px;}
   .dienst .prijs{font-family:'Fraunces',serif;color:var(--clay);font-size:15px;margin-top:12px;}
@@ -114,9 +112,7 @@
   .team{background:#F3ECE3;}
   .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
   .team-card{text-align:center;transition:transform .3s ease;}
-  .team-card:hover{transform:translateY(-4px);}
   .team-photo{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--ink);border-radius:50%;margin:0 auto 16px;max-width:150px;transition:box-shadow .3s ease;}
-  .team-card:hover .team-photo{box-shadow:0 14px 30px -12px rgba(43,36,32,.35);}
   .team-card h3{font-size:16px;}
   .team-card span{font-size:13px;color:var(--muted);}
   .team-card p{font-size:13px;color:var(--muted);margin-top:6px;max-width:32ch;margin-left:auto;margin-right:auto;}
@@ -130,8 +126,8 @@
   .resultaat .laag-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;}
   .resultaat .voor{background:linear-gradient(160deg,#e7ddd0,#cfc0ac);opacity:1;}
   .resultaat .na{background:linear-gradient(160deg,#e9c9b8,#c98a68);opacity:0;}
-  .resultaat:hover .voor,.resultaat.getoond .voor{opacity:0;}
-  .resultaat:hover .na,.resultaat.getoond .na{opacity:1;}
+  .resultaat.getoond .voor{opacity:0;}
+  .resultaat.getoond .na{opacity:1;}
   .resultaat .tag{align-self:flex-start;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--ink);padding:4px 10px;border-radius:20px;margin-bottom:8px;}
   .resultaat .caption{font-size:13px;color:var(--ink);background:rgba(251,247,243,.9);padding:5px 11px;border-radius:20px;align-self:flex-start;}
   .resultaten-hint{margin-top:18px;text-align:center;font-size:12.5px;color:var(--muted);}
@@ -163,19 +159,28 @@
       opacity:0;
       transform:translateY(-8px);
       visibility:hidden;
-      transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;
+      transition:opacity .18s ease-out,transform .18s ease-out,visibility 0s linear .18s;
     }
     nav.nav-open{
       opacity:1;
       transform:translateY(0);
       visibility:visible;
-      transition:opacity .18s ease,transform .18s ease,visibility 0s linear 0s;
+      transition:opacity .18s ease-out,transform .18s ease-out,visibility 0s linear 0s;
     }
     nav a{padding:14px 0;font-size:16px;border-bottom:1px solid var(--line);}
     .btn.nav-cta{display:block;margin-top:16px;text-align:center;}
     .diensten-grid,.team-grid{grid-template-columns:1fr;}
   }
   :focus-visible{outline:2px solid var(--clay);outline-offset:2px;}
+
+  @media (hover:hover) and (pointer:fine){
+    .btn:hover{filter:brightness(1.08);}
+    .dienst:hover{transform:translateY(-4px);box-shadow:0 20px 40px -22px rgba(43,36,32,.2);z-index:1;}
+    .team-card:hover{transform:translateY(-4px);}
+    .team-card:hover .team-photo{box-shadow:0 14px 30px -12px rgba(43,36,32,.35);}
+    .resultaat:hover .voor{opacity:0;}
+    .resultaat:hover .na{opacity:1;}
+  }
 
   [data-reveal]{
     opacity:0;

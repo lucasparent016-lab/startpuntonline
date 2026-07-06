@@ -97,7 +97,6 @@
   .logo span{color:var(--rust);}
   nav{display:flex;align-items:center;gap:32px;font-size:14px;}
   nav a{opacity:.85;transition:opacity .15s;}
-  nav a:hover{opacity:1;}
   .btn.nav-cta{display:none;}
   .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;background:none;border:none;padding:8px;cursor:pointer;}
   .nav-toggle-bar{display:block;width:100%;height:2px;background:var(--text-light);border-radius:2px;transition:transform .2s ease,opacity .2s ease;}
@@ -115,12 +114,10 @@
     border-radius:2px;
     transition:transform .15s, background .15s;
   }
-  .btn:hover{background:#a63a0c;transform:translateY(-1px);}
   .btn-ghost{
     background:transparent;
     border:1.5px solid var(--text-light);
   }
-  .btn-ghost:hover{background:var(--text-light);color:var(--bg-dark);}
 
   /* Hero */
   .hero{
@@ -211,7 +208,6 @@
     padding:32px 26px;
     transition:transform .3s ease, box-shadow .3s ease;
   }
-  .dienst-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(27,36,32,.25);}
   .dienst-card .mono{font-size:12px;color:var(--brass);margin-bottom:14px;display:block;}
   .dienst-card h3{font-size:20px;margin-bottom:10px;}
   .dienst-card p{font-size:14.5px;color:var(--text-muted);}
@@ -245,8 +241,8 @@
   .werk-item .laag-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;}
   .werk-item .voor{background:linear-gradient(135deg,#d9d2bd,#c7bfa4);opacity:1;}
   .werk-item .na{background:linear-gradient(135deg,#e7dfc9,#cdbf8f);opacity:0;}
-  .werk-item:hover .voor,.werk-item.getoond .voor{opacity:0;}
-  .werk-item:hover .na,.werk-item.getoond .na{opacity:1;}
+  .werk-item.getoond .voor{opacity:0;}
+  .werk-item.getoond .na{opacity:1;}
   .werk-item .tag{
     align-self:flex-start;
     font-family:'IBM Plex Mono',monospace;
@@ -331,13 +327,13 @@
       opacity:0;
       transform:translateY(-8px);
       visibility:hidden;
-      transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;
+      transition:opacity .18s ease-out,transform .18s ease-out,visibility 0s linear .18s;
     }
     nav.nav-open{
       opacity:1;
       transform:translateY(0);
       visibility:visible;
-      transition:opacity .18s ease,transform .18s ease,visibility 0s linear 0s;
+      transition:opacity .18s ease-out,transform .18s ease-out,visibility 0s linear 0s;
     }
     nav a{padding:14px 0;font-size:16px;border-bottom:1px solid rgba(241,236,222,.1);}
     .btn.nav-cta{display:block;margin-top:16px;text-align:center;}
@@ -348,6 +344,15 @@
   }
 
   :focus-visible{outline:2px solid var(--rust);outline-offset:2px;}
+
+  @media (hover:hover) and (pointer:fine){
+    nav a:hover{opacity:1;}
+    .btn:hover{background:#a63a0c;transform:translateY(-1px);}
+    .btn-ghost:hover{background:var(--text-light);color:var(--bg-dark);}
+    .dienst-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(27,36,32,.25);}
+    .werk-item:hover .voor{opacity:0;}
+    .werk-item:hover .na{opacity:1;}
+  }
 
   /* Scroll-reveal */
   [data-reveal]{
