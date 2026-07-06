@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact — Startpuntonline</title>
 <meta name="description" content="Vraag een gratis preview aan voor uw website. Bel, mail of vul het formulier in — reactie binnen 48 uur.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — Startpuntonline">
+<meta property="og:description" content="Vraag een gratis preview aan voor uw website. Bel, mail of vul het formulier in — reactie binnen 48 uur.">
+<meta property="og:url" content="https://www.startpuntonline.nl/contact.html">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310151F'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23E8A33D' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -58,17 +65,22 @@
       </div>
     </div>
     <form data-reveal style="--reveal-delay:.1s" onsubmit="event.preventDefault(); this.reset(); alert('Bedankt! We nemen binnen 48 uur contact op.');">
-      <input type="text" placeholder="Naam" required>
-      <input type="text" placeholder="Bedrijfsnaam" required>
-      <input type="tel" placeholder="Telefoonnummer" required>
-      <select required>
+      <label class="sr-only" for="c-naam">Naam</label>
+      <input type="text" id="c-naam" name="naam" placeholder="Naam" required>
+      <label class="sr-only" for="c-bedrijf">Bedrijfsnaam</label>
+      <input type="text" id="c-bedrijf" name="bedrijfsnaam" placeholder="Bedrijfsnaam" required>
+      <label class="sr-only" for="c-tel">Telefoonnummer</label>
+      <input type="tel" id="c-tel" name="telefoon" placeholder="Telefoonnummer" required>
+      <label class="sr-only" for="c-branche">Branche</label>
+      <select id="c-branche" name="branche" required>
         <option value="" disabled selected>Branche</option>
         <option>Klussenbedrijf / bouw</option>
         <option>Kapper / beauty</option>
         <option>Horeca</option>
         <option>Anders</option>
       </select>
-      <textarea placeholder="Vertel kort over uw bedrijf"></textarea>
+      <label class="sr-only" for="c-bericht">Vertel kort over uw bedrijf</label>
+      <textarea id="c-bericht" name="bericht" placeholder="Vertel kort over uw bedrijf"></textarea>
       <button type="submit" class="btn">Gratis preview aanvragen</button>
     </form>
   </div>
