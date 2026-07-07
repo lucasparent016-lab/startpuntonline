@@ -179,4 +179,48 @@
       window.addEventListener("resize", paint);
     });
   }
+
+  /* 5. Preview-formulier: versturen via Netlify Forms (AJAX) met bevestiging op
+        de pagina zelf. Zonder JS valt het terug op een gewone POST die Netlify
+        ook verwerkt. */
+  var previewForm = document.querySelector('form[name="preview"]');
+  if (previewForm) {
+    var formWrap = previewForm.closest(".form-wrap");
+    var statusEl = previewForm.querySelector(".form-status");
+    var doneEl = formWrap ? formWrap.querySelector(".form-done") : null;
+    var submitBtn = previewForm.querySelector('button[type="submit"]');
+    var submitLabel = submitBtn ? submitBtn.textContent : "";
+
+    previewForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (statusEl) { statusEl.textContent = ""; statusEl.classList.remove("is-error"); }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Versturen..."; }
+
+      var body = new URLSearchParams(new FormData(previewForm)).toString();
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("Verzenden mislukt");
+          if (doneEl) {
+            previewForm.hidden = true;
+            doneEl.hidden = false;
+            doneEl.focus();
+          } else {
+            previewForm.reset();
+          }
+        })
+        .catch(function () {
+          if (statusEl) {
+            statusEl.innerHTML = 'Er ging iets mis met versturen. Mail ons gerust rechtstreeks op <a href="mailto:lucasparent016@gmail.com">lucasparent016@gmail.com</a>.';
+            statusEl.classList.add("is-error");
+          }
+        })
+        .finally(function () {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
+        });
+    });
+  }
 })();

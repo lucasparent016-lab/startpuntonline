@@ -500,6 +500,17 @@ form input::placeholder,form textarea::placeholder{color:#767c84;}
 form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--signal-2);box-shadow:0 0 0 3px rgba(139,147,255,.25);}
 form textarea{min-height:104px;resize:vertical;}
 form .btn{justify-content:center;margin-top:4px;}
+.hp{display:none;}
+.form-status{font-size:.92rem;margin:0;}
+.form-status.is-error{color:#ff9f90;}
+.form-status a{color:var(--signal-2);text-decoration:underline;}
+.form-done{
+  background:var(--ink-2);border:1px solid var(--line-ink);border-radius:var(--r-lg);
+  padding:clamp(26px,3.5vw,40px);outline:none;
+}
+.form-done h2{color:var(--paper);font-size:clamp(1.3rem,2.2vw,1.7rem);margin-bottom:10px;}
+.form-done p{color:var(--muted-ink);}
+[hidden]{display:none !important;}
 
 /* ==================== CTA-band + footer ==================== */
 .cta-band{text-align:center;}

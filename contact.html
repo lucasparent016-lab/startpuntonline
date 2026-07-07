@@ -66,35 +66,46 @@
         <a href="mailto:lucasparent016@gmail.com"><span class="ci">Mail</span> lucasparent016@gmail.com</a>
       </div>
     </div>
-    <form data-reveal style="--reveal-delay:.1s" onsubmit="event.preventDefault(); this.reset(); alert('Bedankt! We nemen binnen 48 uur contact op.');">
-      <div class="field">
-        <label for="c-naam">Naam</label>
-        <input type="text" id="c-naam" name="naam" autocomplete="name" required>
+    <div class="form-wrap" data-reveal style="--reveal-delay:.1s">
+      <form name="preview" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="preview">
+        <p class="hp" hidden aria-hidden="true">
+          <label>Laat dit veld leeg: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+        </p>
+        <div class="field">
+          <label for="c-naam">Naam</label>
+          <input type="text" id="c-naam" name="naam" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="c-bedrijf">Bedrijfsnaam</label>
+          <input type="text" id="c-bedrijf" name="bedrijfsnaam" autocomplete="organization" required>
+        </div>
+        <div class="field">
+          <label for="c-tel">Telefoonnummer</label>
+          <input type="tel" id="c-tel" name="telefoon" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label for="c-branche">Branche</label>
+          <select id="c-branche" name="branche" required>
+            <option value="" disabled selected>Kies uw branche</option>
+            <option>Klussenbedrijf / bouw</option>
+            <option>Kapper / beauty</option>
+            <option>Horeca</option>
+            <option>Anders</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-bericht">Vertel kort over uw bedrijf</label>
+          <textarea id="c-bericht" name="bericht"></textarea>
+        </div>
+        <button type="submit" class="btn">Gratis preview aanvragen</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="form-done" hidden tabindex="-1">
+        <h2>Bedankt, we hebben uw aanvraag ontvangen.</h2>
+        <p>We nemen binnen 48 uur contact op om samen te kijken wat er mogelijk is.</p>
       </div>
-      <div class="field">
-        <label for="c-bedrijf">Bedrijfsnaam</label>
-        <input type="text" id="c-bedrijf" name="bedrijfsnaam" autocomplete="organization" required>
-      </div>
-      <div class="field">
-        <label for="c-tel">Telefoonnummer</label>
-        <input type="tel" id="c-tel" name="telefoon" autocomplete="tel" required>
-      </div>
-      <div class="field">
-        <label for="c-branche">Branche</label>
-        <select id="c-branche" name="branche" required>
-          <option value="" disabled selected>Kies uw branche</option>
-          <option>Klussenbedrijf / bouw</option>
-          <option>Kapper / beauty</option>
-          <option>Horeca</option>
-          <option>Anders</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="c-bericht">Vertel kort over uw bedrijf</label>
-        <textarea id="c-bericht" name="bericht"></textarea>
-      </div>
-      <button type="submit" class="btn">Gratis preview aanvragen</button>
-    </form>
+    </div>
   </div>
 </section>
 
