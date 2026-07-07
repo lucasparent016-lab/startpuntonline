@@ -73,40 +73,7 @@
     navObserver.observe(sentinel);
   }
 
-  /* 3. Custom cursor-effect: alleen desktop met fijne pointer, nooit bij reduced motion */
-  var finePointer = window.matchMedia("(pointer: fine)").matches;
-  if (finePointer && !prefersReduced) {
-    var dot = document.createElement("div");
-    dot.id = "cursor-dot";
-    var ring = document.createElement("div");
-    ring.id = "cursor-ring";
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
-
-    var mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-
-    window.addEventListener("mousemove", function (e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.left = mouseX + "px";
-      dot.style.top = mouseY + "px";
-    });
-
-    function loop() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      ring.style.left = ringX + "px";
-      ring.style.top = ringY + "px";
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-
-    document.querySelectorAll("a, button, .btn, .dienst-card, .voorbeeld-card").forEach(function (el) {
-      el.addEventListener("mouseenter", function () { ring.classList.add("hovering"); });
-      el.addEventListener("mouseleave", function () { ring.classList.remove("hovering"); });
-    });
-  }
-  /* 4. Auto-scroll preview: laat de voorbeeldsite vanzelf "voorbijscrollen"
+  /* 3. Auto-scroll preview: laat de voorbeeldsite vanzelf "voorbijscrollen"
         door de iframe zelf te verschuiven (geen contentWindow-toegang nodig,
         dus geen cross-origin-probleem — werkt ook lokaal via file://). */
   if (!prefersReduced) {
@@ -180,7 +147,7 @@
     });
   }
 
-  /* 5. Golvend stippenraster op de achtergrond van de hero */
+  /* 4. Golvend stippenraster op de achtergrond van de hero */
   var dotsCanvas = document.querySelector(".hero-dots");
   if (dotsCanvas) {
     var dotsCtx = dotsCanvas.getContext("2d");
@@ -248,7 +215,7 @@
     });
   }
 
-  /* 6. Typewriter-effect op de URL in de browser-mockup: typen, wissen, herhalen */
+  /* 5. Typewriter-effect op de URL in de browser-mockup: typen, wissen, herhalen */
   var urlEl = document.querySelector(".browserbar .url");
   if (urlEl && !prefersReduced) {
     var urlFullText = urlEl.textContent.trim();
