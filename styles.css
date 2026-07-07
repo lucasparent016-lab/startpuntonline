@@ -1,5 +1,5 @@
 /* ===================================================================
-   Startpuntonline — gedeeld stylesheet (redesign 2026)
+   Startpuntonline - gedeeld stylesheet (redesign 2026)
    Galerie-taal: rustige neutrale schil, één koele accentkleur,
    waarin de drie klant-werelden de show mogen stelen.
    =================================================================== */
@@ -190,7 +190,7 @@ nav a.active::after{content:"";display:block;height:2px;background:var(--signal)
 .world-motif{height:34px;position:relative;margin:auto 0 2px;}
 .world-note{font-size:.82rem;line-height:1.35;opacity:.85;}
 
-/* Wereld 1 — Van Dijk Klussen (werkplaats, roest, meetlint) */
+/* Wereld 1 - Van Dijk Klussen (werkplaats, roest, meetlint) */
 .world--vandijk{background:#1B2420;color:#F1ECDE;}
 .world--vandijk .world-kicker{color:#A9812F;}
 .world--vandijk .world-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;text-transform:uppercase;color:#F1ECDE;}
@@ -200,7 +200,7 @@ nav a.active::after{content:"";display:block;height:2px;background:var(--signal)
   border-top:1px solid rgba(241,236,222,.25);
 }
 
-/* Wereld 2 — Salon Meraki (zacht, klei/salie, crème) */
+/* Wereld 2 - Salon Meraki (zacht, klei/salie, crème) */
 .world--meraki{background:#FBF7F3;color:#2B2420;}
 .world--meraki .world-kicker{color:#7C8471;}
 .world--meraki .world-name{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;color:#A85A40;letter-spacing:0;}
@@ -208,7 +208,7 @@ nav a.active::after{content:"";display:block;height:2px;background:var(--signal)
 .world--meraki .world-motif::before{content:"";width:44px;height:44px;border-radius:46% 54% 60% 40%/50% 44% 56% 50%;background:#A85A40;}
 .world--meraki .world-motif::after{content:"";width:34px;height:34px;border-radius:54% 46% 40% 60%/58% 50% 50% 42%;background:#7C8471;}
 
-/* Wereld 3 — De Walnoot (bistro, goud/wijn, nachtbruin) */
+/* Wereld 3 - De Walnoot (bistro, goud/wijn, nachtbruin) */
 .world--walnoot{background:#211714;color:#F4ECDD;}
 .world--walnoot .world-kicker{color:#C9A24B;}
 .world--walnoot .world-name{font-family:Georgia,'Times New Roman',serif;font-weight:700;color:#C9A24B;letter-spacing:0.01em;}
@@ -286,7 +286,7 @@ nav a.active::after{content:"";display:block;height:2px;background:var(--signal)
   .dienst-block:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(22,24,27,.28);border-color:var(--paper-3);}
 }
 
-/* Diensten-detail (subpagina) — editorieel, geen dozen, geen loze nummers */
+/* Diensten-detail (subpagina) - editorieel, geen dozen, geen loze nummers */
 .detail{
   padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--line);
 }

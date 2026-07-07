@@ -73,7 +73,7 @@
     navObserver.observe(sentinel);
   }
 
-  /* 3. Signature: levend identiteitspaneel — wisselt rustig tussen de drie
+  /* 3. Signature: levend identiteitspaneel - wisselt rustig tussen de drie
         klant-werelden. Pauzeert buiten beeld, en staat stil bij reduced motion
         (handmatig wisselen via de puntjes blijft dan wel werken). */
   var identity = document.getElementById("identity");
