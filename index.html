@@ -11,9 +11,10 @@
 <meta property="og:url" content="https://www.startpuntonline.nl/index.html">
 <meta property="og:locale" content="nl_NL">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310151F'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23E8A33D' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181B'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232436E0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -35,7 +36,7 @@
 
 <header>
   <div class="wrap">
-    <a href="index.html" class="logo">Startpunt<span>online</span></a>
+    <a href="index.html" class="logo" aria-label="Startpuntonline home">Startpunt<span class="dot" aria-hidden="true"></span>online</a>
     <nav id="site-nav">
       <a href="index.html" class="active">Home</a>
       <a href="diensten.html">Diensten</a>
@@ -54,110 +55,183 @@
 </header>
 
 <section class="hero">
-  <canvas class="hero-dots" aria-hidden="true"></canvas>
-  <div class="hero-blob b1"></div>
-  <div class="hero-blob b2"></div>
   <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">Websites voor lokale ondernemers</div>
-      <h1>Een website die klanten <em>echt</em> vinden, binnen een week live.</h1>
-      <p>Wij bouwen professionele, betaalbare websites voor bedrijven die nog geen website hebben, snel en zonder gedoe. U belt niet met een callcenter, maar rechtstreeks met ons.</p>
+    <div class="hero-copy" data-reveal>
+      <span class="eyebrow">Websites voor lokale ondernemers</span>
+      <h1>Een website die klanten <span class="accent">echt</span> vinden, binnen een week live.</h1>
+      <p class="hero-sub">Professioneel, betaalbaar en snel online. U schakelt niet met een callcenter, maar rechtstreeks met de mensen die uw site bouwen.</p>
       <div class="hero-ctas">
         <a href="contact.html" class="btn">Gratis preview aanvragen</a>
-        <a href="portfolio.html" class="btn btn-ghost">Bekijk voorbeelden</a>
+        <a href="portfolio.html" class="btn btn-ghost">Bekijk voorbeelden <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="mock" aria-hidden="true">
-      <div class="browserbar">
-        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-        <div class="url">uwbedrijf.nl</div>
+
+    <div class="identity-wrap" data-reveal style="--reveal-delay:.12s">
+      <div class="identity" id="identity" role="group" aria-label="Drie voorbeeldwebsites die wij ontwierpen, elk met een eigen identiteit">
+        <div class="world world--vandijk is-active">
+          <span class="world-kicker">Klussenbedrijf</span>
+          <div class="world-name">Van <b>Dijk</b></div>
+          <div class="world-motif" aria-hidden="true"></div>
+          <p class="world-note">Werkplaats-donker, roestrood, meetlint als motief.</p>
+        </div>
+        <div class="world world--meraki">
+          <span class="world-kicker">Kapsalon &amp; beauty</span>
+          <div class="world-name">Salon Meraki</div>
+          <div class="world-motif" aria-hidden="true"></div>
+          <p class="world-note">Zacht en elegant, warme klei- en salietinten.</p>
+        </div>
+        <div class="world world--walnoot">
+          <span class="world-kicker">Bistro &amp; wijnbar</span>
+          <div class="world-name">De Walnoot</div>
+          <div class="world-motif" aria-hidden="true"></div>
+          <p class="world-note">Warm en klassiek, goudaccenten op nachtbruin.</p>
+        </div>
       </div>
-      <div class="mock-body">
-        <div class="mock-line amber"></div>
-        <div class="mock-line"></div>
-        <div class="mock-line short"></div>
-        <div class="mock-card">
-          <div class="mock-line" style="width:70%"></div>
-          <div class="mock-line short" style="margin-bottom:0"></div>
+      <div class="identity-caption">
+        <p>Eén bureau. Elke branche zijn eigen gezicht.</p>
+        <div class="identity-dots">
+          <button type="button" data-world="0" aria-current="true" aria-label="Toon Van Dijk Klussen"></button>
+          <button type="button" data-world="1" aria-label="Toon Salon Meraki"></button>
+          <button type="button" data-world="2" aria-label="Toon De Walnoot"></button>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="light-flow">
-<section class="diensten">
+<section class="band">
+  <div class="wrap split">
+    <div data-reveal>
+      <span class="eyebrow">Waarom Startpuntonline</span>
+      <h2>Groot bureau-werk, zonder de bureau-afstand.</h2>
+    </div>
+    <div class="pointlist" data-reveal style="--reveal-delay:.1s">
+      <div class="point">
+        <span class="pmark" aria-hidden="true"></span>
+        <div><h3>Eén vast aanspreekpunt</h3><p>Geen wisselend team en geen ticketsysteem. U schakelt met de persoon die uw site ook bouwt.</p></div>
+      </div>
+      <div class="point">
+        <span class="pmark" aria-hidden="true"></span>
+        <div><h3>Een eigen gezicht per branche</h3><p>Elke website krijgt een eigen ontwerp, geen kant-en-klaar sjabloon dat bij tien anderen ook staat.</p></div>
+      </div>
+      <div class="point">
+        <span class="pmark" aria-hidden="true"></span>
+        <div><h3>Eerlijke, vaste prijzen</h3><p>Vooraf duidelijk wat het kost. Geen kleine lettertjes, geen verrassingen achteraf.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--paper2">
   <div class="wrap">
-    <div class="section-head" data-reveal>
+    <div class="worlds-head" data-reveal>
       <h2>Alles wat u nodig heeft om online zichtbaar te zijn.</h2>
-      <p>Geen bureau met wisselend personeel: één vast aanspreekpunt, van eerste gesprek tot beheer.</p>
+      <a href="diensten.html" class="btn btn-ghost">Alle diensten <span class="arrow" aria-hidden="true">→</span></a>
     </div>
-    <div class="diensten-grid">
-      <div class="dienst-card" data-reveal style="--reveal-delay:0s">
-        <div class="icon">01</div>
+    <div class="dienst-lead">
+      <div class="dienst-block" data-reveal>
         <h3>Website op maat</h3>
-        <p>Een professionele, snelle website afgestemd op uw bedrijf, geen kant-en-klaar sjabloon dat overal hetzelfde uitziet.</p>
+        <p>Een professionele, snelle website afgestemd op uw bedrijf en uw branche. Geschikt voor mobiel, tablet en desktop, en live binnen een week na akkoord.</p>
       </div>
-      <div class="dienst-card" data-reveal style="--reveal-delay:.1s">
-        <div class="icon">02</div>
+      <div class="dienst-block" data-reveal style="--reveal-delay:.08s">
         <h3>Beheer &amp; hosting</h3>
-        <p>Wij houden uw site online, veilig en up-to-date. Kleine wijzigingen? Eén appje en het is geregeld.</p>
+        <p>Wij houden uw site online, veilig en up-to-date. Kleine wijziging? Eén appje en het is geregeld.</p>
       </div>
     </div>
-    <div class="dienst-soon" data-reveal style="--reveal-delay:.2s">
+    <div class="dienst-soon" data-reveal style="--reveal-delay:.14s">
       <span class="badge">Binnenkort</span>
       <h3>Boekingssysteem</h3>
       <p>Laat klanten straks direct online een afspraak inplannen, als uitbreiding op uw website.</p>
     </div>
-    <div data-reveal style="margin-top:32px;--reveal-delay:.3s">
-      <a href="diensten.html" class="btn btn-ghost" style="border-color:#e6e1d3;color:var(--text-dark);">Alle diensten bekijken →</a>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="worlds-head" data-reveal>
+      <h2>Zo ziet een eigen identiteit er in de praktijk uit.</h2>
+      <a href="portfolio.html" class="btn btn-ghost">Alle voorbeelden <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="worlds-grid">
+      <a class="world-card wc--vandijk" href="voorbeelden/klussenbedrijf.html" target="_blank" rel="noopener" data-reveal aria-label="Bekijk de live website van Van Dijk Klussen">
+        <span class="wc-branche">Klussenbedrijf</span>
+        <div>
+          <div class="wc-name">Van <b>Dijk</b></div>
+          <p class="wc-desc">Werkplaats-donker met meetlint-motief dat naar het vak verwijst.</p>
+          <span class="wc-open">Bekijk live <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="world-card wc--meraki" href="voorbeelden/kapper.html" target="_blank" rel="noopener" data-reveal style="--reveal-delay:.08s" aria-label="Bekijk de website van Salon Meraki">
+        <span class="wc-branche">Kapsalon &amp; beauty</span>
+        <div>
+          <div class="wc-name">Salon Meraki</div>
+          <p class="wc-desc">Zachte, elegante stijl met warme klei- en salietinten.</p>
+          <span class="wc-open">Bekijk live <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="world-card wc--walnoot" href="voorbeelden/horeca.html" target="_blank" rel="noopener" data-reveal style="--reveal-delay:.16s" aria-label="Bekijk de website van De Walnoot">
+        <span class="wc-branche">Bistro &amp; wijnbar</span>
+        <div>
+          <div class="wc-name">De Walnoot</div>
+          <p class="wc-desc">Warm en klassiek, met goudaccenten op nachtbruin.</p>
+          <span class="wc-open">Bekijk live <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="voorbeeld">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <h2>Zo ziet dat er in de praktijk uit.</h2>
+<section class="band band--paper2">
+  <div class="wrap split">
+    <div data-reveal>
+      <h2>Transparant, geen verrassingen achteraf.</h2>
+      <p class="lead">Eén vaste prijs voor de website, en een maandbedrag voor beheer en hosting. Meer niet.</p>
+      <a href="prijzen.html" class="btn" style="margin-top:26px">Bekijk de prijzen</a>
     </div>
-    <div class="voorbeeld-card" data-reveal>
-      <div class="voorbeeld-text">
-        <span class="badge">Live voorbeeld</span>
-        <h3>Van Dijk Klussen</h3>
-        <p>Een one-pager met een eigen visuele identiteit, inclusief offerteformulier en contactgegevens, klaar binnen enkele dagen.</p>
-        <a href="portfolio.html" class="btn">Meer voorbeelden bekijken →</a>
+    <div class="pointlist" data-reveal style="--reveal-delay:.1s">
+      <div class="point">
+        <span class="pmark" aria-hidden="true"></span>
+        <div><h3>Website: vanaf €350 eenmalig</h3><p>Eigen ontwerp, één pagina, contactformulier, klaar voor mobiel.</p></div>
       </div>
-      <a class="voorbeeld-visual" href="voorbeelden/klussenbedrijf.html" target="_blank" rel="noopener" aria-label="Volledige website van Van Dijk Klussen openen in nieuw tabblad"><iframe src="voorbeelden/klussenbedrijf.html" data-preview-height="4200" title="Voorbeeld: Van Dijk Klussen" tabindex="-1"></iframe></a>
+      <div class="point">
+        <span class="pmark" aria-hidden="true"></span>
+        <div><h3>Website plus beheer: vanaf €25 per maand</h3><p>Inclusief hosting en kleine tekstwijzigingen, maandelijks opzegbaar.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="testimonials">
+<section class="band">
   <div class="wrap">
-    <div class="section-head" data-reveal>
-      <h2>Wat klanten zeggen.</h2>
-    </div>
-    <div class="testi-placeholder" data-reveal>
-      <span class="mono">Binnenkort hier</span>
-      <h3>De eerste reviews volgen zodra de eerste klanten live staan.</h3>
-      <p>Geen nepverhalen: zodra we ondernemers hebben geholpen, komen hun eigen woorden hier te staan.</p>
+    <div class="empty-quote" data-reveal>
+      <span class="mark" aria-hidden="true">&rdquo;</span>
+      <div>
+        <h3>Nog geen reviews. En we verzinnen ze niet.</h3>
+        <p>Zodra de eerste ondernemers live staan, komen hun eigen woorden hier te staan. Geen stockfoto's, geen nepverhalen.</p>
+      </div>
     </div>
   </div>
 </section>
-</div>
 
-<section class="contact" style="padding:64px 0;">
-  <div class="wrap" style="text-align:center;" data-reveal>
-    <h2 style="margin-bottom:14px;">Benieuwd hoe uw website eruit zou zien?</h2>
-    <p style="margin:0 auto 26px;">Vrijblijvend gesprek, binnen 48 uur een eerste inschatting.</p>
+<section class="band band--ink cta-band">
+  <div class="wrap" data-reveal>
+    <h2>Benieuwd hoe uw website eruit zou zien?</h2>
+    <p>Vrijblijvend gesprek, en binnen 48 uur een eerste inschatting.</p>
     <a href="contact.html" class="btn">Gratis preview aanvragen</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Startpuntonline home">Startpunt<span class="dot" aria-hidden="true"></span>online</a>
+    <nav aria-label="Footer">
+      <a href="diensten.html">Diensten</a>
+      <a href="portfolio.html">Voorbeelden</a>
+      <a href="prijzen.html">Prijzen</a>
+      <a href="over.html">Over</a>
+      <a href="contact.html">Contact</a>
+    </nav>
     <span>© 2026 Startpuntonline</span>
-    <span>Websites voor lokale ondernemers</span>
   </div>
 </footer>
 
