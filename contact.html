@@ -11,9 +11,10 @@
 <meta property="og:url" content="https://www.startpuntonline.nl/contact.html">
 <meta property="og:locale" content="nl_NL">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310151F'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23E8A33D' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181B'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232436E0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -35,7 +36,7 @@
 
 <header>
   <div class="wrap">
-    <a href="index.html" class="logo">Startpunt<span>online</span></a>
+    <a href="index.html" class="logo" aria-label="Startpuntonline home">Startpunt<span class="dot" aria-hidden="true"></span>online</a>
     <nav id="site-nav">
       <a href="index.html">Home</a>
       <a href="diensten.html">Diensten</a>
@@ -53,34 +54,44 @@
   </div>
 </header>
 
-<section class="contact" style="padding:158px 0 90px;">
+<section class="band contact-page">
   <div class="wrap contact-inner">
     <div data-reveal>
-      <div class="eyebrow">Contact</div>
+      <span class="eyebrow">Contact</span>
       <h1>Benieuwd hoe uw website eruit zou zien?</h1>
-      <p>Laat uw gegevens achter en we bellen u binnen 48 uur om samen te kijken wat er mogelijk is, vrijblijvend.</p>
+      <p class="lead">Laat uw gegevens achter en we bellen u binnen 48 uur om samen te kijken wat er mogelijk is. Vrijblijvend.</p>
       <div class="contact-info">
-        <a href="tel:0612345678">📞 06 12 34 56 78</a>
-        <a href="mailto:info@startpuntonline.nl">✉ info@startpuntonline.nl</a>
+        <a href="tel:0612345678"><span class="ci">Bel</span> 06 12 34 56 78</a>
+        <a href="mailto:info@startpuntonline.nl"><span class="ci">Mail</span> info@startpuntonline.nl</a>
       </div>
     </div>
     <form data-reveal style="--reveal-delay:.1s" onsubmit="event.preventDefault(); this.reset(); alert('Bedankt! We nemen binnen 48 uur contact op.');">
-      <label class="sr-only" for="c-naam">Naam</label>
-      <input type="text" id="c-naam" name="naam" placeholder="Naam" required>
-      <label class="sr-only" for="c-bedrijf">Bedrijfsnaam</label>
-      <input type="text" id="c-bedrijf" name="bedrijfsnaam" placeholder="Bedrijfsnaam" required>
-      <label class="sr-only" for="c-tel">Telefoonnummer</label>
-      <input type="tel" id="c-tel" name="telefoon" placeholder="Telefoonnummer" required>
-      <label class="sr-only" for="c-branche">Branche</label>
-      <select id="c-branche" name="branche" required>
-        <option value="" disabled selected>Branche</option>
-        <option>Klussenbedrijf / bouw</option>
-        <option>Kapper / beauty</option>
-        <option>Horeca</option>
-        <option>Anders</option>
-      </select>
-      <label class="sr-only" for="c-bericht">Vertel kort over uw bedrijf</label>
-      <textarea id="c-bericht" name="bericht" placeholder="Vertel kort over uw bedrijf"></textarea>
+      <div class="field">
+        <label for="c-naam">Naam</label>
+        <input type="text" id="c-naam" name="naam" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="c-bedrijf">Bedrijfsnaam</label>
+        <input type="text" id="c-bedrijf" name="bedrijfsnaam" autocomplete="organization" required>
+      </div>
+      <div class="field">
+        <label for="c-tel">Telefoonnummer</label>
+        <input type="tel" id="c-tel" name="telefoon" autocomplete="tel" required>
+      </div>
+      <div class="field">
+        <label for="c-branche">Branche</label>
+        <select id="c-branche" name="branche" required>
+          <option value="" disabled selected>Kies uw branche</option>
+          <option>Klussenbedrijf / bouw</option>
+          <option>Kapper / beauty</option>
+          <option>Horeca</option>
+          <option>Anders</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="c-bericht">Vertel kort over uw bedrijf</label>
+        <textarea id="c-bericht" name="bericht"></textarea>
+      </div>
       <button type="submit" class="btn">Gratis preview aanvragen</button>
     </form>
   </div>
@@ -88,8 +99,15 @@
 
 <footer>
   <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Startpuntonline home">Startpunt<span class="dot" aria-hidden="true"></span>online</a>
+    <nav aria-label="Footer">
+      <a href="diensten.html">Diensten</a>
+      <a href="portfolio.html">Voorbeelden</a>
+      <a href="prijzen.html">Prijzen</a>
+      <a href="over.html">Over</a>
+      <a href="contact.html">Contact</a>
+    </nav>
     <span>© 2026 Startpuntonline</span>
-    <span>Websites voor lokale ondernemers</span>
   </div>
 </footer>
 

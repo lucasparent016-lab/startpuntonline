@@ -234,6 +234,12 @@ nav a.active::after{content:"";display:block;height:2px;background:var(--signal)
 }
 [data-reveal].is-visible{opacity:1;transform:none;}
 
+/* Herbruikbare sectiekop (subpagina's) */
+.section-head{max-width:58ch;margin-bottom:clamp(28px,4vw,44px);}
+.section-head h2{font-size:clamp(1.7rem,3.2vw,2.5rem);}
+.section-head p{color:var(--muted);margin-top:12px;max-width:56ch;}
+.band--ink .section-head p{color:var(--muted-ink);}
+
 /* ==================== Waarom / waarden (split) ==================== */
 .split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start;}
 .split h2{font-size:clamp(1.7rem,3.2vw,2.5rem);}
@@ -280,16 +286,11 @@ nav a.active::after{content:"";display:block;height:2px;background:var(--signal)
   .dienst-block:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(22,24,27,.28);border-color:var(--paper-3);}
 }
 
-/* Diensten-detail (subpagina) — editorieel, geen dozen */
+/* Diensten-detail (subpagina) — editorieel, geen dozen, geen loze nummers */
 .detail{
-  display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,44px);
-  padding:clamp(30px,4vw,44px) 0;border-top:1px solid var(--line);
+  padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--line);
 }
-.detail:first-of-type{border-top:none;}
-.detail .num{
-  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
-  font-size:clamp(2.2rem,4vw,3.4rem);color:var(--paper-3);line-height:1;letter-spacing:-0.03em;
-}
+.detail:first-of-type{border-top:none;padding-top:0;}
 .detail h2{font-size:clamp(1.4rem,2.4vw,2rem);margin-bottom:10px;}
 .detail p{color:var(--muted);max-width:60ch;margin-bottom:14px;}
 .detail ul{list-style:none;display:grid;gap:8px;max-width:60ch;}
@@ -432,22 +433,24 @@ nav a.active::after{content:"";display:block;height:2px;background:var(--signal)
 .pagehead p{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--muted);max-width:56ch;}
 
 /* ==================== Contact ==================== */
+.contact-page{padding-top:calc(72px + clamp(36px,6vw,64px));}
 .contact-inner{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,64px);align-items:start;}
+.contact-page h1{font-size:clamp(2rem,4.4vw,3.2rem);max-width:16ch;margin:8px 0 16px;}
 .contact-info{display:grid;gap:12px;margin-top:26px;}
-.contact-info a{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--paper);width:fit-content;transition:color var(--t-fast) var(--ease-out);}
-.contact-info a .ci{color:#9fa8ff;}
-@media (hover:hover) and (pointer:fine){.contact-info a:hover{color:#fff;}}
-form{display:grid;gap:14px;background:var(--ink-2);border:1px solid var(--line-ink);border-radius:var(--r-lg);padding:clamp(22px,3vw,30px);}
+.contact-info a{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);width:fit-content;transition:color var(--t-fast) var(--ease-out);}
+.contact-info a .ci{color:var(--signal);font-size:1.05em;}
+@media (hover:hover) and (pointer:fine){.contact-info a:hover{color:var(--signal);}}
+form{display:grid;gap:16px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3vw,32px);}
 .field{display:grid;gap:6px;}
-.field label{font-size:.86rem;font-weight:600;color:var(--muted-ink);}
+.field label{font-size:.86rem;font-weight:600;color:var(--ink);}
 form input,form textarea,form select{
-  background:#14171b;border:1px solid var(--line-ink);color:var(--paper);
+  background:#fff;border:1px solid var(--line);color:var(--ink);
   padding:12px 14px;font-family:'Hanken Grotesk',sans-serif;font-size:1rem;border-radius:var(--r-md);
   transition:border-color var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out);
 }
-form input::placeholder,form textarea::placeholder{color:#767c84;}
-form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--signal);box-shadow:0 0 0 3px rgba(36,54,224,.35);}
-form textarea{min-height:96px;resize:vertical;}
+form input::placeholder,form textarea::placeholder{color:#8a8e93;}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--signal);box-shadow:0 0 0 3px rgba(36,54,224,.18);}
+form textarea{min-height:104px;resize:vertical;}
 form .btn{justify-content:center;margin-top:4px;}
 
 /* ==================== CTA-band + footer ==================== */
@@ -465,7 +468,7 @@ footer nav a::after{display:none;}
 /* ==================== Focus zichtbaar (a11y-vloer) ==================== */
 :focus-visible{outline:3px solid var(--signal);outline-offset:2px;border-radius:4px;}
 .btn:focus-visible{outline-color:var(--ink);}
-.band--ink :focus-visible,footer :focus-visible{outline-color:var(--paper);}
+.band--ink :focus-visible,footer :focus-visible,.voorbeeld-text :focus-visible{outline-color:var(--paper);}
 .band--ink .btn:focus-visible{outline-color:var(--paper);}
 
 /* ==================== Responsive ==================== */
@@ -482,8 +485,6 @@ footer nav a::after{display:none;}
   .prijzen-grid{grid-template-columns:1fr;}
   .waarden{grid-template-columns:1fr;}
   .contact-inner{grid-template-columns:1fr;}
-  .detail{grid-template-columns:1fr;gap:10px;}
-  .detail .num{font-size:2.2rem;}
 }
 @media (max-width:900px){
   .nav-toggle{display:flex;}
