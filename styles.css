@@ -153,14 +153,14 @@ nav a.active::after{content:"";display:block;height:2px;background:var(--signal)
 }
 .hero-grid{
   display:grid;
-  grid-template-columns:1.08fr .92fr;
-  gap:clamp(32px,5vw,64px);
+  grid-template-columns:1.18fr .82fr;
+  gap:clamp(32px,5vw,60px);
   align-items:center;
 }
 .hero h1{
-  font-size:clamp(2.5rem,6.2vw,4.5rem);
+  font-size:clamp(2.1rem,4.3vw,3rem);
   margin:6px 0 22px;
-  max-width:15ch;
+  max-width:20ch;
 }
 .hero h1 .accent{color:var(--signal);}
 .hero-sub{font-size:clamp(1.06rem,1.5vw,1.2rem);color:var(--muted);max-width:40ch;margin-bottom:30px;}
